@@ -25,7 +25,7 @@ export default function DTLogo({
   animated = false,
   variant = 'mark',
   className,
-  bg = '#07070d',
+  bg = 'var(--dt-bg)',
 }: DTLogoProps) {
   const uid  = useId().replace(/:/g, '')
   const reduced = useReducedMotion()
@@ -52,9 +52,9 @@ export default function DTLogo({
       >
         <defs>
           <linearGradient id={`gp-${uid}`} x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%"   stopColor="#B370FF" />
-            <stop offset="55%"  stopColor="#8B3FE8" />
-            <stop offset="100%" stopColor="#6D24B8" />
+            <stop offset="0%"   style={{ stopColor: 'var(--dt-acc-hi)' }} />
+            <stop offset="55%"  style={{ stopColor: 'var(--dt-acc)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--dt-acc-text)' }} />
           </linearGradient>
           <filter id={`gl-${uid}`} x="-60%" y="-60%" width="220%" height="220%">
             <feGaussianBlur stdDeviation="10" />
@@ -76,7 +76,7 @@ export default function DTLogo({
         {/* Knock-out: erases D where T stem crosses, same colour as background */}
         <motion.path
           d={KNOCK}
-          stroke={bg}
+          style={{ stroke: bg }}
           strokeWidth="32"
           strokeLinecap="round"
           initial={go ? { opacity: 0 } : false}
@@ -87,7 +87,7 @@ export default function DTLogo({
         {/* T stem */}
         <motion.path
           d={T_STEM}
-          stroke="white"
+          style={{ stroke: 'var(--dt-fg)' }}
           strokeWidth="20"
           strokeLinecap="round"
           initial={go ? { pathLength: 0 } : false}
@@ -98,7 +98,7 @@ export default function DTLogo({
         {/* T crossbar */}
         <motion.path
           d={T_BAR}
-          stroke="white"
+          style={{ stroke: 'var(--dt-fg)' }}
           strokeWidth="20"
           strokeLinecap="round"
           initial={go ? { pathLength: 0 } : false}
@@ -113,7 +113,7 @@ export default function DTLogo({
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(105deg, transparent 38%, rgba(255,255,255,0.55) 50%, transparent 62%)',
+            background: 'linear-gradient(105deg, transparent 38%, rgb(var(--dt-ink-rgb) / 0.4) 50%, transparent 62%)',
             mixBlendMode: 'screen',
             pointerEvents: 'none',
           }}
@@ -131,8 +131,8 @@ export default function DTLogo({
           fontWeight: 700,
           letterSpacing: '-0.5px',
         }}>
-          <span style={{ color: '#B370FF' }}>Doc</span>
-          <span style={{ color: 'white' }}>Think</span>
+          <span style={{ color: 'var(--dt-acc-text)' }}>Doc</span>
+          <span style={{ color: 'var(--dt-fg)' }}>Think</span>
         </div>
       )}
     </motion.div>

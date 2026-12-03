@@ -1,9 +1,9 @@
 .loader {
-  --p1: #B370FF;
-  --p2: #8B3FE8;
-  --p3: #6D24B8;
-  --muted: #6f6f86;
-  --muted2: #9a9ab2;
+  --p1: var(--dt-acc);
+  --p2: var(--dt-acc);
+  --p3: var(--dt-acc);
+  --muted: var(--dt-dim);
+  --muted2: var(--dt-fg3);
   position: relative;
   flex: 1;
   display: flex;
@@ -11,9 +11,9 @@
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(900px 600px at 50% 32%, rgba(139,63,232,.16), transparent 60%),
-    radial-gradient(600px 500px at 50% 80%, rgba(139,63,232,.06), transparent 70%),
-    #07070d;
+    radial-gradient(900px 600px at 50% 32%, rgb(var(--dt-acc-rgb) / .16), transparent 60%),
+    radial-gradient(600px 500px at 50% 80%, rgb(var(--dt-acc-rgb) / .06), transparent 70%),
+    var(--dt-bg);
   overflow: hidden;
 }
 
@@ -21,7 +21,7 @@
 .particle {
   position: absolute;
   border-radius: 50%;
-  background: #b483ff;
+  background: var(--dt-acc-hi);
   filter: blur(1px);
   pointer-events: none;
   will-change: transform, opacity;
@@ -53,7 +53,7 @@
   width: 170px;
   height: 170px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139,63,232,.55), rgba(139,63,232,0) 65%);
+  background: radial-gradient(circle, rgb(var(--dt-acc-rgb) / .55), rgb(var(--dt-acc-rgb) / 0) 65%);
   filter: blur(12px);
   z-index: 0;
   will-change: transform, opacity;
@@ -65,7 +65,7 @@
   font-size: 23px;
   font-weight: 700;
   letter-spacing: .2px;
-  color: #fff;
+  color: var(--dt-fg);
   display: flex;
   align-items: baseline;
 }
@@ -104,7 +104,7 @@
   top: 14px;
   bottom: 14px;
   width: 2px;
-  background: rgba(255,255,255,.08);
+  background: rgb(var(--dt-ink-rgb) / .08);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -149,20 +149,20 @@
 }
 
 .dotIdle {
-  border: 2px solid rgba(255,255,255,.22);
+  border: 2px solid rgb(var(--dt-ink-rgb) / .22);
   background: transparent;
 }
 
 .dotActive {
   border: 2px solid var(--p2);
-  background: rgba(139,63,232,.12);
+  background: rgb(var(--dt-acc-rgb) / .12);
   will-change: box-shadow;
 }
 
 .dotDone {
   border: 2px solid var(--p2);
   background: var(--p2);
-  box-shadow: 0 0 12px rgba(139,63,232,.6);
+  box-shadow: 0 0 12px rgb(var(--dt-acc-rgb) / .6);
 }
 
 /* ── Labels ── */
@@ -172,7 +172,7 @@
 }
 
 .labelActive {
-  color: #fff;
+  color: var(--dt-fg);
 }
 
 /* ── Reduced motion ── */
@@ -194,6 +194,6 @@
     border-color: var(--p2);
     background: var(--p2);
   }
-  .label { color: #fff; }
+  .label { color: var(--dt-fg); }
   .trackFill { height: 100%; }
 }

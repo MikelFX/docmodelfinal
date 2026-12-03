@@ -649,7 +649,7 @@ export default function DocGuard() {
             </p>
           )}
           {!isSignedIn && freeUsesLeft === 0 && (
-            <p className={styles.freeUsesNote} style={{ color: '#ef4444' }}>
+            <p className={styles.freeUsesNote} style={{ color: 'var(--dt-danger-text)' }}>
               {dg.freeExhausted}
             </p>
           )}
@@ -862,7 +862,7 @@ export default function DocGuard() {
       {showIosHint && (
         <div className={styles.installBanner}>
           <div className={styles.iosHint}>
-            <strong style={{color:'#e8e6f0', fontSize:14}}>Jak přidat na plochu:</strong>
+            <strong style={{color:'var(--dt-fg)', fontSize:14}}>Jak přidat na plochu:</strong>
             <p>1. Klepni na <strong>Sdílet</strong> ⎙ dole v Safari</p>
             <p>2. Vyber <strong>„Přidat na plochu"</strong></p>
             <p>3. Potvrď tlačítkem <strong>„Přidat"</strong></p>

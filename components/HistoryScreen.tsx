@@ -7,9 +7,9 @@ import { getAnalysisSummaryText, VERDICT_EMOJI } from '@/lib/analysisUtils'
 import ShareButtons from './ShareButtons'
 
 const VERDICT_COLOR: Record<string, string> = {
-  green: '#22c55e',
-  yellow: '#eab308',
-  red: '#ef4444',
+  green: 'var(--dt-ok)',
+  yellow: 'var(--dt-warn)',
+  red: 'var(--dt-danger)',
 }
 
 interface Props {

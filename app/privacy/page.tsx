@@ -5,11 +5,11 @@ import { getLegal } from '@/lib/i18n-legal'
 
 const S: React.CSSProperties = {
   maxWidth: 720, margin: '0 auto', padding: '48px 24px',
-  fontFamily: 'system-ui, sans-serif', color: '#e0e0e0',
-  background: '#07070d', minHeight: '100vh', lineHeight: 1.7,
+  fontFamily: 'var(--dt-sans)', color: 'var(--dt-fg)',
+  background: 'var(--dt-bg)', minHeight: '100vh', lineHeight: 1.7,
 }
-const H2: React.CSSProperties = { color: '#7F77DD' }
-const LINK: React.CSSProperties = { color: '#7F77DD' }
+const H2: React.CSSProperties = { color: 'var(--dt-acc-text)' }
+const LINK: React.CSSProperties = { color: 'var(--dt-acc-text)' }
 const SEC: React.CSSProperties = { marginBottom: 32 }
 
 export default function PrivacyPage() {
@@ -18,8 +18,8 @@ export default function PrivacyPage() {
 
   return (
     <main style={S}>
-      <h1 style={{ color: '#fff', marginBottom: 8 }}>{l.title}</h1>
-      <p style={{ color: '#888', marginBottom: 40 }}>{l.updated}</p>
+      <h1 style={{ color: 'var(--dt-fg)', marginBottom: 8 }}>{l.title}</h1>
+      <p style={{ color: 'var(--dt-fg3)', marginBottom: 40 }}>{l.updated}</p>
 
       <section style={SEC}>
         <h2 style={H2}>{l.op.h}</h2>

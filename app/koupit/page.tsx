@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import DTLogo from '@/components/DTLogo'
 import styles from './page.module.css'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { getDGT } from '@/lib/i18n-dg'
@@ -223,7 +224,7 @@ export default function KoupitPage() {
           </svg>
           {k.back}
         </button>
-        <div className={styles.logo}>🛡️ DocThink</div>
+        <div className={styles.logo}><DTLogo size={24} /> DocThink</div>
         <div style={{ width: 80 }} />
       </nav>
 

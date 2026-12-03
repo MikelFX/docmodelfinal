@@ -87,7 +87,7 @@ export default function AnalysisLoader({
             />
           )}
 
-          <DTLogo size={200} animated={!reduced} bg="#07070d" />
+          <DTLogo size={200} animated={!reduced} bg="var(--dt-bg)" />
         </div>
 
         {/* ── TITLE ── */}
@@ -164,9 +164,9 @@ export default function AnalysisLoader({
                           reduced
                             ? { scale: 1 }
                             : { boxShadow: [
-                                '0 0 0 0 rgba(139,63,232,0.5)',
-                                '0 0 0 6px rgba(139,63,232,0)',
-                                '0 0 0 0 rgba(139,63,232,0)',
+                                '0 0 0 0 rgb(var(--dt-acc-rgb) / 0.5)',
+                                '0 0 0 6px rgb(var(--dt-acc-rgb) / 0)',
+                                '0 0 0 0 rgb(var(--dt-acc-rgb) / 0)',
                               ] }
                         }
                         transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }}

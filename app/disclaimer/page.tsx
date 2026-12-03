@@ -5,11 +5,11 @@ import { getLegal } from '@/lib/i18n-legal'
 
 const S: React.CSSProperties = {
   maxWidth: 720, margin: '0 auto', padding: '48px 24px',
-  fontFamily: 'system-ui, sans-serif', color: '#e0e0e0',
-  background: '#07070d', minHeight: '100vh', lineHeight: 1.7,
+  fontFamily: 'var(--dt-sans)', color: 'var(--dt-fg)',
+  background: 'var(--dt-bg)', minHeight: '100vh', lineHeight: 1.7,
 }
-const H2: React.CSSProperties = { color: '#7F77DD' }
-const LINK: React.CSSProperties = { color: '#7F77DD', textDecoration: 'none' }
+const H2: React.CSSProperties = { color: 'var(--dt-acc-text)' }
+const LINK: React.CSSProperties = { color: 'var(--dt-acc-text)', textDecoration: 'none' }
 const SEC: React.CSSProperties = { marginBottom: 32 }
 
 export default function DisclaimerPage() {
@@ -18,15 +18,15 @@ export default function DisclaimerPage() {
 
   return (
     <main style={S}>
-      <h1 style={{ color: '#fff', marginBottom: 8 }}>{l.title}</h1>
-      <p style={{ color: '#888', marginBottom: 40 }}>{l.updated}</p>
+      <h1 style={{ color: 'var(--dt-fg)', marginBottom: 8 }}>{l.title}</h1>
+      <p style={{ color: 'var(--dt-fg3)', marginBottom: 40 }}>{l.updated}</p>
 
       <div style={{
-        background: '#1a0a0a', border: '1px solid #7f2020', borderRadius: 12,
+        background: 'var(--dt-s2)', border: '1px solid var(--dt-danger)', borderRadius: 12,
         padding: '16px 20px', marginBottom: 40, display: 'flex', gap: 12, alignItems: 'flex-start',
       }}>
         <span style={{ fontSize: 20, flexShrink: 0 }}>⚠️</span>
-        <p style={{ margin: 0, color: '#f87171', fontWeight: 600 }}>{l.warn}</p>
+        <p style={{ margin: 0, color: 'var(--dt-danger-text)', fontWeight: 600 }}>{l.warn}</p>
       </div>
 
       <section style={SEC}>
@@ -68,9 +68,9 @@ export default function DisclaimerPage() {
         </p>
       </section>
 
-      <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid #222', display: 'flex', gap: 24 }}>
+      <div style={{ marginTop: 48, paddingTop: 24, borderTop: '1px solid var(--dt-line)', display: 'flex', gap: 24 }}>
         <a href="/privacy" style={LINK}><span style={{ fontSize: 14 }}>{l.lnks.privacy}</span></a>
-        <a href="/" style={{ color: '#555', textDecoration: 'none', fontSize: 14 }}>{l.lnks.back}</a>
+        <a href="/" style={{ color: 'var(--dt-fg4)', textDecoration: 'none', fontSize: 14 }}>{l.lnks.back}</a>
       </div>
     </main>
   )

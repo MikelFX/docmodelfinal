@@ -107,7 +107,7 @@ function SuccessContent() {
 export default function SuccessPage() {
   return (
     <Suspense fallback={
-      <div style={{ minHeight: '100vh', background: '#0a0a0f', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#666' }}>
+      <div style={{ minHeight: '100vh', background: 'var(--dt-s1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--dt-fg4)' }}>
         …
       </div>
     }>

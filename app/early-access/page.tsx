@@ -400,6 +400,7 @@ export default function EarlyAccessPage() {
           <Link href="/terms" className={styles.footerLink}>Terms</Link>
         </div>
         <p className={styles.footerCopy}>{c.footer}</p>
+        <a className={styles.madeBy} href="https://assetradigital.agency" target="_blank" rel="noopener">AssetraDigital</a>
       </footer>
     </div>
   )

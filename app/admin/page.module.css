@@ -3,15 +3,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0e0d1a;
+  background: var(--dt-s2);
   padding: 24px;
 }
 
 .loginCard {
   width: 100%;
   max-width: 320px;
-  background: rgba(127,119,221,0.06);
-  border: 0.5px solid rgba(127,119,221,0.2);
+  background: rgb(var(--dt-acc-rgb) / 0.06);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.2);
   border-radius: 16px;
   padding: 32px 24px;
   display: flex;
@@ -25,7 +25,7 @@
 .loginTitle {
   font-size: 20px;
   font-weight: 700;
-  color: #e8e6f0;
+  color: var(--dt-fg);
   margin: 0;
 }
 
@@ -33,20 +33,20 @@
   width: 100%;
   padding: 11px 14px;
   border-radius: 10px;
-  border: 0.5px solid rgba(127,119,221,0.3);
-  background: rgba(127,119,221,0.06);
-  color: #e8e6f0;
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.3);
+  background: rgb(var(--dt-acc-rgb) / 0.06);
+  color: var(--dt-fg);
   font-size: 14px;
   font-family: inherit;
   outline: none;
   box-sizing: border-box;
 }
 
-.input:focus { border-color: rgba(127,119,221,0.6); }
+.input:focus { border-color: rgb(var(--dt-acc-rgb) / 0.6); }
 
 .error {
   font-size: 13px;
-  color: #ef4444;
+  color: var(--dt-danger-text);
   margin: 0;
 }
 
@@ -55,8 +55,8 @@
   padding: 12px;
   border-radius: 10px;
   border: none;
-  background: #7F77DD;
-  color: #fff;
+  background: var(--dt-acc);
+  color: var(--dt-acc-ink);
   font-size: 14px;
   font-weight: 700;
   font-family: inherit;
@@ -70,8 +70,8 @@
 /* Dashboard */
 .wrap {
   min-height: 100dvh;
-  background: #0e0d1a;
-  color: #e8e6f0;
+  background: var(--dt-s2);
+  color: var(--dt-fg);
 }
 
 .nav {
@@ -79,8 +79,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  border-bottom: 0.5px solid rgba(127,119,221,0.15);
-  background: rgba(14,13,26,0.95);
+  border-bottom: 0.5px solid rgb(var(--dt-acc-rgb) / 0.15);
+  background: rgb(var(--dt-bg-rgb) / 0.95);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -91,9 +91,9 @@
 .refreshBtn {
   padding: 7px 14px;
   border-radius: 8px;
-  border: 0.5px solid rgba(127,119,221,0.25);
-  background: rgba(127,119,221,0.08);
-  color: #AFA9EC;
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.25);
+  background: rgb(var(--dt-acc-rgb) / 0.08);
+  color: var(--dt-acc-hi);
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
@@ -101,7 +101,7 @@
   transition: background 0.15s;
 }
 
-.refreshBtn:hover { background: rgba(127,119,221,0.15); }
+.refreshBtn:hover { background: rgb(var(--dt-acc-rgb) / 0.15); }
 .refreshBtn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .content {
@@ -124,8 +124,8 @@
 }
 
 .card {
-  background: rgba(127,119,221,0.06);
-  border: 0.5px solid rgba(127,119,221,0.18);
+  background: rgb(var(--dt-acc-rgb) / 0.06);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.18);
   border-radius: 14px;
   padding: 18px 14px;
   display: flex;
@@ -137,20 +137,20 @@
 .cardNum {
   font-size: 32px;
   font-weight: 800;
-  color: #7F77DD;
+  color: var(--dt-acc-text);
   line-height: 1;
 }
 
 .cardLabel {
   font-size: 11px;
-  color: #6b6894;
+  color: var(--dt-fg3);
   text-align: center;
   line-height: 1.3;
 }
 
 .chartBox {
-  background: rgba(127,119,221,0.04);
-  border: 0.5px solid rgba(127,119,221,0.15);
+  background: rgb(var(--dt-acc-rgb) / 0.04);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.15);
   border-radius: 16px;
   padding: 20px;
 }
@@ -158,7 +158,7 @@
 .chartTitle {
   font-size: 13px;
   font-weight: 700;
-  color: #9d97c4;
+  color: var(--dt-fg2);
   margin: 0 0 20px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -182,7 +182,7 @@
 
 .barCount {
   font-size: 11px;
-  color: #9d97c4;
+  color: var(--dt-fg2);
   height: 16px;
   line-height: 16px;
 }
@@ -192,14 +192,14 @@
   width: 100%;
   display: flex;
   align-items: flex-end;
-  background: rgba(127,119,221,0.06);
+  background: rgb(var(--dt-acc-rgb) / 0.06);
   border-radius: 6px;
   overflow: hidden;
 }
 
 .barFill {
   width: 100%;
-  background: #7F77DD;
+  background: var(--dt-acc);
   border-radius: 6px;
   transition: height 0.4s ease;
   min-height: 0;
@@ -207,6 +207,6 @@
 
 .barDate {
   font-size: 10px;
-  color: #6b6894;
+  color: var(--dt-fg3);
   white-space: nowrap;
 }
