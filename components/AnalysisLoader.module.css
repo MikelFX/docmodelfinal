@@ -1,0 +1,199 @@
+.loader {
+  --p1: #B370FF;
+  --p2: #8B3FE8;
+  --p3: #6D24B8;
+  --muted: #6f6f86;
+  --muted2: #9a9ab2;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(900px 600px at 50% 32%, rgba(139,63,232,.16), transparent 60%),
+    radial-gradient(600px 500px at 50% 80%, rgba(139,63,232,.06), transparent 70%),
+    #07070d;
+  overflow: hidden;
+}
+
+/* ── Particles ── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: #b483ff;
+  filter: blur(1px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ── Centre content ── */
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 360px;
+  max-width: 90vw;
+}
+
+/* ── Logo ── */
+.logoWrap {
+  position: relative;
+  width: 200px;
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glow {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,63,232,.55), rgba(139,63,232,0) 65%);
+  filter: blur(12px);
+  z-index: 0;
+  will-change: transform, opacity;
+}
+
+/* ── Text ── */
+.title {
+  margin-top: 18px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  color: #fff;
+  display: flex;
+  align-items: baseline;
+}
+
+.dots {
+  display: inline-flex;
+  margin-left: 1px;
+}
+
+.dots i {
+  font-style: normal;
+  will-change: opacity;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted2);
+  font-weight: 400;
+  text-align: center;
+}
+
+/* ── Steps ── */
+.steps {
+  list-style: none;
+  margin-top: 30px;
+  position: relative;
+  width: 240px;
+  padding: 0;
+}
+
+/* vertical track line */
+.track {
+  position: absolute;
+  left: 9px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: rgba(255,255,255,.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.trackFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  background: linear-gradient(var(--p1), var(--p3));
+  border-radius: 2px;
+  will-change: height;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 0;
+  font-size: 14px;
+  will-change: transform, opacity;
+}
+
+/* ── Dots ── */
+.dotWrap {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  position: absolute;
+  inset: 0;
+}
+
+.dotIdle {
+  border: 2px solid rgba(255,255,255,.22);
+  background: transparent;
+}
+
+.dotActive {
+  border: 2px solid var(--p2);
+  background: rgba(139,63,232,.12);
+  will-change: box-shadow;
+}
+
+.dotDone {
+  border: 2px solid var(--p2);
+  background: var(--p2);
+  box-shadow: 0 0 12px rgba(139,63,232,.6);
+}
+
+/* ── Labels ── */
+.label {
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.labelActive {
+  color: #fff;
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .particle,
+  .glow,
+  .trackFill {
+    animation: none !important;
+    transition: none !important;
+  }
+  .title,
+  .subtitle,
+  .step {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .dotActive,
+  .dotDone {
+    border-color: var(--p2);
+    background: var(--p2);
+  }
+  .label { color: #fff; }
+  .trackFill { height: 100%; }
+}

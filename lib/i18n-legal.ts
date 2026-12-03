@@ -47,7 +47,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   cs: {
     privacy: {
       title: 'Ochrana osobních údajů', updated: 'Poslední aktualizace: 11. 5. 2025',
-      op: { h: '1. Provozovatel', p: 'DocThink je provozován jako individuální projekt. Kontakt: info@docthink.app' },
+      op: { h: '1. Provozovatel', p: 'DocThink je provozován fyzickou osobou Michal Svoboda. Kontakt: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. Jaké údaje zpracováváme',
         items: [
@@ -68,13 +68,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'Používáme pouze technické cookies nezbytné pro přihlášení a provoz aplikace. Nepoužíváme reklamní ani sledovací cookies.' },
-      rights: { h: '6. Tvá práva', p: 'Máš právo na přístup ke svým údajům, jejich opravu nebo smazání. Žádost pošli na info@docthink.app. Účet lze smazat přímo v aplikaci.' },
+      rights: { h: '6. Tvá práva', p: 'Máš právo na přístup ke svým údajům, jejich opravu nebo smazání. Žádost pošli na docthink@alegant.eu. Účet lze smazat přímo v aplikaci.' },
       security: { h: '7. Bezpečnost', p: 'Veškerá komunikace je šifrována přes HTTPS. Dokumenty nejsou dlouhodobě ukládány na serverech.' },
-      contact: { h: '8. Kontakt', p: 'Otázky k ochraně dat: info@docthink.app' },
+      contact: { h: '8. Kontakt', p: 'Otázky k ochraně dat: docthink@alegant.eu' },
     },
     terms: {
       title: 'Podmínky použití', updated: 'Poslední aktualizace: 26. 5. 2025',
-      op: { h: '1. Provozovatel', p: 'Službu DocThink provozuje individuální projekt. Kontakt: info@docthink.app. Používáním služby souhlasíte s těmito podmínkami.' },
+      op: { h: '1. Provozovatel', p: 'Službu DocThink provozuje Michal Svoboda. Kontakt: docthink@alegant.eu, tel.: +420 608 492 555. Používáním služby souhlasíte s těmito podmínkami.' },
       service: { h: '2. Popis služby', p: 'DocThink je AI nástroj pro analýzu smluv a dokumentů. Služba identifikuje rizikové klauzule, chybějící ustanovení a generuje doporučení. Výstupy mají výhradně informativní charakter a nepředstavují právní poradenství.' },
       account: {
         h: '3. Uživatelský účet a kredity',
@@ -99,7 +99,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Dostupnost služby', p: 'Provozovatel se snaží zajistit nepřetržitý provoz, ale nevylučuje výpadky z důvodu údržby nebo technických problémů. Provozovatel si vyhrazuje právo kdykoli pozastavit nebo ukončit poskytování služby.' },
       changes: { h: '7. Změny podmínek', p: 'Provozovatel si vyhrazuje právo podmínky kdykoli změnit. O podstatných změnách budou registrovaní uživatelé informováni emailem. Další používání služby po změně podmínek znamená souhlas s novými podmínkami.' },
       law: { h: '8. Rozhodné právo', p: 'Tyto podmínky se řídí právním řádem České republiky. Případné spory budou řešeny před příslušnými soudy České republiky.' },
-      contact: { h: '9. Kontakt', p: 'Dotazy k podmínkám: info@docthink.app' },
+      contact: { h: '9. Kontakt', p: 'Dotazy k podmínkám: docthink@alegant.eu' },
       lnks: { privacy: 'Ochrana osobních údajů', disclaimer: 'Právní upozornění', back: '← Zpět do aplikace' },
     },
     disclaimer: {
@@ -129,7 +129,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Rozhodné právo', p: 'Toto upozornění se řídí právním řádem České republiky. Veškeré spory budou řešeny před příslušnými soudy České republiky.' },
-      contact: { h: '6. Kontakt', p: 'Dotazy: info@docthink.app' },
+      contact: { h: '6. Kontakt', p: 'Dotazy: docthink@alegant.eu' },
       lnks: { privacy: 'Ochrana osobních údajů', back: '← Zpět do aplikace' },
     },
   },
@@ -137,7 +137,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   en: {
     privacy: {
       title: 'Privacy Policy', updated: 'Last updated: 11 May 2025',
-      op: { h: '1. Operator', p: 'DocThink is operated as an individual project. Contact: info@docthink.app' },
+      op: { h: '1. Operator', p: 'DocThink is operated by Michal Svoboda. Contact: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. What data we process',
         items: [
@@ -158,13 +158,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'We use only technical cookies necessary for login and application functionality. We do not use advertising or tracking cookies.' },
-      rights: { h: '6. Your rights', p: 'You have the right to access, correct, or delete your data. Send your request to info@docthink.app. Your account can be deleted directly in the application.' },
+      rights: { h: '6. Your rights', p: 'You have the right to access, correct, or delete your data. Send your request to docthink@alegant.eu. Your account can be deleted directly in the application.' },
       security: { h: '7. Security', p: 'All communication is encrypted via HTTPS. Documents are not stored long-term on our servers.' },
-      contact: { h: '8. Contact', p: 'Data protection questions: info@docthink.app' },
+      contact: { h: '8. Contact', p: 'Data protection questions: docthink@alegant.eu' },
     },
     terms: {
       title: 'Terms of Use', updated: 'Last updated: 26 May 2025',
-      op: { h: '1. Operator', p: 'DocThink is operated as an individual project. Contact: info@docthink.app. By using the service, you agree to these terms.' },
+      op: { h: '1. Operator', p: 'DocThink is operated by Michal Svoboda. Contact: docthink@alegant.eu, tel.: +420 608 492 555. By using the service, you agree to these terms.' },
       service: { h: '2. Service description', p: 'DocThink is an AI tool for analyzing contracts and documents. The service identifies risky clauses, missing provisions, and generates recommendations. Outputs are for informational purposes only and do not constitute legal advice.' },
       account: {
         h: '3. User account and credits',
@@ -189,7 +189,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Service availability', p: 'The operator strives to ensure continuous service but cannot exclude outages due to maintenance or technical issues. The operator reserves the right to suspend or terminate the service at any time.' },
       changes: { h: '7. Changes to terms', p: 'The operator reserves the right to change these terms at any time. Registered users will be notified of significant changes by email. Continued use of the service after changes constitutes acceptance of the new terms.' },
       law: { h: '8. Governing law', p: 'These terms are governed by the laws of the Czech Republic. Any disputes will be resolved before the competent courts of the Czech Republic.' },
-      contact: { h: '9. Contact', p: 'Questions about terms: info@docthink.app' },
+      contact: { h: '9. Contact', p: 'Questions about terms: docthink@alegant.eu' },
       lnks: { privacy: 'Privacy Policy', disclaimer: 'Legal Notice', back: '← Back to app' },
     },
     disclaimer: {
@@ -219,7 +219,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Governing law', p: 'This notice is governed by the laws of the Czech Republic. All disputes will be resolved before the competent courts of the Czech Republic.' },
-      contact: { h: '6. Contact', p: 'Questions: info@docthink.app' },
+      contact: { h: '6. Contact', p: 'Questions: docthink@alegant.eu' },
       lnks: { privacy: 'Privacy Policy', back: '← Back to app' },
     },
   },
@@ -227,7 +227,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   de: {
     privacy: {
       title: 'Datenschutzerklärung', updated: 'Zuletzt aktualisiert: 11. Mai 2025',
-      op: { h: '1. Betreiber', p: 'DocThink wird als individuelles Projekt betrieben. Kontakt: info@docthink.app' },
+      op: { h: '1. Betreiber', p: 'DocThink wird betrieben von Michal Svoboda. Kontakt: docthink@alegant.eu, Tel.: +420 608 492 555' },
       data: {
         h: '2. Welche Daten wir verarbeiten',
         items: [
@@ -248,13 +248,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'Wir verwenden nur technisch notwendige Cookies für die Anmeldung und den Betrieb der Anwendung. Wir verwenden keine Werbe- oder Tracking-Cookies.' },
-      rights: { h: '6. Ihre Rechte', p: 'Sie haben das Recht auf Zugang zu Ihren Daten, deren Berichtigung oder Löschung. Senden Sie Ihre Anfrage an info@docthink.app. Das Konto kann direkt in der Anwendung gelöscht werden.' },
+      rights: { h: '6. Ihre Rechte', p: 'Sie haben das Recht auf Zugang zu Ihren Daten, deren Berichtigung oder Löschung. Senden Sie Ihre Anfrage an docthink@alegant.eu. Das Konto kann direkt in der Anwendung gelöscht werden.' },
       security: { h: '7. Sicherheit', p: 'Die gesamte Kommunikation ist über HTTPS verschlüsselt. Dokumente werden nicht langfristig auf unseren Servern gespeichert.' },
-      contact: { h: '8. Kontakt', p: 'Fragen zum Datenschutz: info@docthink.app' },
+      contact: { h: '8. Kontakt', p: 'Fragen zum Datenschutz: docthink@alegant.eu' },
     },
     terms: {
       title: 'Nutzungsbedingungen', updated: 'Zuletzt aktualisiert: 26. Mai 2025',
-      op: { h: '1. Betreiber', p: 'DocThink wird als individuelles Projekt betrieben. Kontakt: info@docthink.app. Durch die Nutzung des Dienstes stimmen Sie diesen Bedingungen zu.' },
+      op: { h: '1. Betreiber', p: 'DocThink wird betrieben von Michal Svoboda. Kontakt: docthink@alegant.eu, Tel.: +420 608 492 555. Durch die Nutzung des Dienstes stimmen Sie diesen Bedingungen zu.' },
       service: { h: '2. Dienstbeschreibung', p: 'DocThink ist ein KI-Tool zur Analyse von Verträgen und Dokumenten. Der Dienst identifiziert riskante Klauseln, fehlende Bestimmungen und generiert Empfehlungen. Die Ergebnisse sind rein informativ und stellen keine Rechtsberatung dar.' },
       account: {
         h: '3. Benutzerkonto und Guthaben',
@@ -279,7 +279,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Dienstverfügbarkeit', p: 'Der Betreiber bemüht sich um einen unterbrechungsfreien Betrieb, schließt jedoch Ausfälle aufgrund von Wartung oder technischen Problemen nicht aus. Der Betreiber behält sich das Recht vor, den Dienst jederzeit auszusetzen oder zu beenden.' },
       changes: { h: '7. Änderungen der Bedingungen', p: 'Der Betreiber behält sich das Recht vor, die Bedingungen jederzeit zu ändern. Registrierte Nutzer werden über wesentliche Änderungen per E-Mail informiert. Die weitere Nutzung des Dienstes nach Änderungen bedeutet die Zustimmung zu den neuen Bedingungen.' },
       law: { h: '8. Anwendbares Recht', p: 'Diese Bedingungen unterliegen dem Recht der Tschechischen Republik. Etwaige Streitigkeiten werden vor den zuständigen Gerichten der Tschechischen Republik gelöst.' },
-      contact: { h: '9. Kontakt', p: 'Fragen zu den Bedingungen: info@docthink.app' },
+      contact: { h: '9. Kontakt', p: 'Fragen zu den Bedingungen: docthink@alegant.eu' },
       lnks: { privacy: 'Datenschutzerklärung', disclaimer: 'Rechtlicher Hinweis', back: '← Zurück zur App' },
     },
     disclaimer: {
@@ -309,7 +309,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Anwendbares Recht', p: 'Dieser Hinweis unterliegt dem Recht der Tschechischen Republik. Alle Streitigkeiten werden vor den zuständigen Gerichten der Tschechischen Republik gelöst.' },
-      contact: { h: '6. Kontakt', p: 'Fragen: info@docthink.app' },
+      contact: { h: '6. Kontakt', p: 'Fragen: docthink@alegant.eu' },
       lnks: { privacy: 'Datenschutzerklärung', back: '← Zurück zur App' },
     },
   },
@@ -317,7 +317,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   sk: {
     privacy: {
       title: 'Ochrana osobných údajov', updated: 'Posledná aktualizácia: 11. 5. 2025',
-      op: { h: '1. Prevádzkovateľ', p: 'DocThink je prevádzkovaný ako individuálny projekt. Kontakt: info@docthink.app' },
+      op: { h: '1. Prevádzkovateľ', p: 'DocThink je prevádzkovaný fyzickou osobou Michal Svoboda. Kontakt: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. Aké údaje spracúvame',
         items: [
@@ -338,13 +338,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'Používame iba technické cookies nevyhnutné pre prihlásenie a prevádzku aplikácie. Nepoužívame reklamné ani sledovacie cookies.' },
-      rights: { h: '6. Tvoje práva', p: 'Máš právo na prístup k svojim údajom, ich opravu alebo vymazanie. Žiadosť pošli na info@docthink.app. Účet možno vymazať priamo v aplikácii.' },
+      rights: { h: '6. Tvoje práva', p: 'Máš právo na prístup k svojim údajom, ich opravu alebo vymazanie. Žiadosť pošli na docthink@alegant.eu. Účet možno vymazať priamo v aplikácii.' },
       security: { h: '7. Bezpečnosť', p: 'Všetka komunikácia je šifrovaná cez HTTPS. Dokumenty nie sú dlhodobo ukladané na serveroch.' },
-      contact: { h: '8. Kontakt', p: 'Otázky k ochrane údajov: info@docthink.app' },
+      contact: { h: '8. Kontakt', p: 'Otázky k ochrane údajov: docthink@alegant.eu' },
     },
     terms: {
       title: 'Podmienky používania', updated: 'Posledná aktualizácia: 26. 5. 2025',
-      op: { h: '1. Prevádzkovateľ', p: 'Službu DocThink prevádzkuje individuálny projekt. Kontakt: info@docthink.app. Používaním služby súhlasíte s týmito podmienkami.' },
+      op: { h: '1. Prevádzkovateľ', p: 'Službu DocThink prevádzkuje Michal Svoboda. Kontakt: docthink@alegant.eu, tel.: +420 608 492 555. Používaním služby súhlasíte s týmito podmienkami.' },
       service: { h: '2. Popis služby', p: 'DocThink je AI nástroj na analýzu zmlúv a dokumentov. Služba identifikuje rizikové klauzuly, chýbajúce ustanovenia a generuje odporúčania. Výstupy majú výhradne informatívny charakter a nepredstavujú právne poradenstvo.' },
       account: {
         h: '3. Používateľský účet a kredity',
@@ -369,7 +369,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Dostupnosť služby', p: 'Prevádzkovateľ sa snaží zabezpečiť nepretržitú prevádzku, ale nevylučuje výpadky z dôvodu údržby alebo technických problémov. Prevádzkovateľ si vyhradzuje právo kedykoľvek pozastaviť alebo ukončiť poskytovanie služby.' },
       changes: { h: '7. Zmeny podmienok', p: 'Prevádzkovateľ si vyhradzuje právo podmienky kedykoľvek zmeniť. O podstatných zmenách budú registrovaní používatelia informovaní emailom. Ďalšie používanie služby po zmene podmienok znamená súhlas s novými podmienkami.' },
       law: { h: '8. Rozhodné právo', p: 'Tieto podmienky sa riadia právnym poriadkom Českej republiky. Prípadné spory budú riešené pred príslušnými súdmi Českej republiky.' },
-      contact: { h: '9. Kontakt', p: 'Otázky k podmienkam: info@docthink.app' },
+      contact: { h: '9. Kontakt', p: 'Otázky k podmienkam: docthink@alegant.eu' },
       lnks: { privacy: 'Ochrana osobných údajov', disclaimer: 'Právne upozornenie', back: '← Späť do aplikácie' },
     },
     disclaimer: {
@@ -399,7 +399,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Rozhodné právo', p: 'Toto upozornenie sa riadi právnym poriadkom Českej republiky. Všetky spory budú riešené pred príslušnými súdmi Českej republiky.' },
-      contact: { h: '6. Kontakt', p: 'Otázky: info@docthink.app' },
+      contact: { h: '6. Kontakt', p: 'Otázky: docthink@alegant.eu' },
       lnks: { privacy: 'Ochrana osobných údajov', back: '← Späť do aplikácie' },
     },
   },
@@ -407,7 +407,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   fr: {
     privacy: {
       title: 'Politique de confidentialité', updated: 'Dernière mise à jour : 11 mai 2025',
-      op: { h: '1. Opérateur', p: 'DocThink est exploité en tant que projet individuel. Contact : info@docthink.app' },
+      op: { h: '1. Opérateur', p: 'DocThink est exploité par Michal Svoboda. Contact : docthink@alegant.eu, tél. : +420 608 492 555' },
       data: {
         h: '2. Quelles données nous traitons',
         items: [
@@ -428,13 +428,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'Nous utilisons uniquement les cookies techniques nécessaires à la connexion et au fonctionnement de l\'application. Nous n\'utilisons pas de cookies publicitaires ou de suivi.' },
-      rights: { h: '6. Vos droits', p: 'Vous avez le droit d\'accéder à vos données, de les corriger ou de les supprimer. Envoyez votre demande à info@docthink.app. Le compte peut être supprimé directement dans l\'application.' },
+      rights: { h: '6. Vos droits', p: 'Vous avez le droit d\'accéder à vos données, de les corriger ou de les supprimer. Envoyez votre demande à docthink@alegant.eu. Le compte peut être supprimé directement dans l\'application.' },
       security: { h: '7. Sécurité', p: 'Toutes les communications sont chiffrées via HTTPS. Les documents ne sont pas stockés à long terme sur nos serveurs.' },
-      contact: { h: '8. Contact', p: 'Questions sur la protection des données : info@docthink.app' },
+      contact: { h: '8. Contact', p: 'Questions sur la protection des données : docthink@alegant.eu' },
     },
     terms: {
       title: 'Conditions d\'utilisation', updated: 'Dernière mise à jour : 26 mai 2025',
-      op: { h: '1. Opérateur', p: 'DocThink est exploité en tant que projet individuel. Contact : info@docthink.app. En utilisant le service, vous acceptez ces conditions.' },
+      op: { h: '1. Opérateur', p: 'DocThink est exploité par Michal Svoboda. Contact : docthink@alegant.eu, tél. : +420 608 492 555. En utilisant le service, vous acceptez ces conditions.' },
       service: { h: '2. Description du service', p: 'DocThink est un outil IA d\'analyse de contrats et documents. Le service identifie les clauses risquées, les dispositions manquantes et génère des recommandations. Les résultats sont uniquement à titre informatif et ne constituent pas un conseil juridique.' },
       account: {
         h: '3. Compte utilisateur et crédits',
@@ -459,7 +459,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Disponibilité du service', p: 'L\'opérateur s\'efforce d\'assurer un service continu mais ne peut exclure des interruptions dues à la maintenance ou à des problèmes techniques. L\'opérateur se réserve le droit de suspendre ou d\'arrêter le service à tout moment.' },
       changes: { h: '7. Modifications des conditions', p: 'L\'opérateur se réserve le droit de modifier ces conditions à tout moment. Les utilisateurs enregistrés seront informés des modifications importantes par e-mail. La poursuite de l\'utilisation du service après les modifications constitue une acceptation des nouvelles conditions.' },
       law: { h: '8. Droit applicable', p: 'Ces conditions sont régies par le droit de la République tchèque. Tout litige sera résolu devant les tribunaux compétents de la République tchèque.' },
-      contact: { h: '9. Contact', p: 'Questions sur les conditions : info@docthink.app' },
+      contact: { h: '9. Contact', p: 'Questions sur les conditions : docthink@alegant.eu' },
       lnks: { privacy: 'Politique de confidentialité', disclaimer: 'Avis juridique', back: '← Retour à l\'application' },
     },
     disclaimer: {
@@ -489,7 +489,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Droit applicable', p: 'Cet avis est régi par le droit de la République tchèque. Tous les litiges seront résolus devant les tribunaux compétents de la République tchèque.' },
-      contact: { h: '6. Contact', p: 'Questions : info@docthink.app' },
+      contact: { h: '6. Contact', p: 'Questions : docthink@alegant.eu' },
       lnks: { privacy: 'Politique de confidentialité', back: '← Retour à l\'application' },
     },
   },
@@ -497,7 +497,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   es: {
     privacy: {
       title: 'Política de privacidad', updated: 'Última actualización: 11 de mayo de 2025',
-      op: { h: '1. Operador', p: 'DocThink se opera como un proyecto individual. Contacto: info@docthink.app' },
+      op: { h: '1. Operador', p: 'DocThink es operado por Michal Svoboda. Contacto: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. Qué datos procesamos',
         items: [
@@ -518,13 +518,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'Utilizamos solo las cookies técnicas necesarias para el inicio de sesión y el funcionamiento de la aplicación. No utilizamos cookies publicitarias ni de seguimiento.' },
-      rights: { h: '6. Tus derechos', p: 'Tienes derecho a acceder a tus datos, corregirlos o eliminarlos. Envía tu solicitud a info@docthink.app. La cuenta se puede eliminar directamente en la aplicación.' },
+      rights: { h: '6. Tus derechos', p: 'Tienes derecho a acceder a tus datos, corregirlos o eliminarlos. Envía tu solicitud a docthink@alegant.eu. La cuenta se puede eliminar directamente en la aplicación.' },
       security: { h: '7. Seguridad', p: 'Todas las comunicaciones están cifradas mediante HTTPS. Los documentos no se almacenan a largo plazo en nuestros servidores.' },
-      contact: { h: '8. Contacto', p: 'Preguntas sobre protección de datos: info@docthink.app' },
+      contact: { h: '8. Contacto', p: 'Preguntas sobre protección de datos: docthink@alegant.eu' },
     },
     terms: {
       title: 'Términos de uso', updated: 'Última actualización: 26 de mayo de 2025',
-      op: { h: '1. Operador', p: 'DocThink se opera como un proyecto individual. Contacto: info@docthink.app. Al usar el servicio, aceptas estos términos.' },
+      op: { h: '1. Operador', p: 'DocThink es operado por Michal Svoboda. Contacto: docthink@alegant.eu, tel.: +420 608 492 555. Al usar el servicio, aceptas estos términos.' },
       service: { h: '2. Descripción del servicio', p: 'DocThink es una herramienta IA para analizar contratos y documentos. El servicio identifica cláusulas de riesgo, disposiciones faltantes y genera recomendaciones. Los resultados son puramente informativos y no constituyen asesoramiento jurídico.' },
       account: {
         h: '3. Cuenta de usuario y créditos',
@@ -549,7 +549,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Disponibilidad del servicio', p: 'El operador se esfuerza por garantizar un servicio continuo pero no puede excluir interrupciones por mantenimiento o problemas técnicos. El operador se reserva el derecho de suspender o terminar el servicio en cualquier momento.' },
       changes: { h: '7. Cambios en los términos', p: 'El operador se reserva el derecho de cambiar estos términos en cualquier momento. Los usuarios registrados serán notificados de cambios importantes por correo electrónico. El uso continuado del servicio tras los cambios constituye aceptación de los nuevos términos.' },
       law: { h: '8. Ley aplicable', p: 'Estos términos se rigen por la legislación de la República Checa. Cualquier disputa se resolverá ante los tribunales competentes de la República Checa.' },
-      contact: { h: '9. Contacto', p: 'Preguntas sobre los términos: info@docthink.app' },
+      contact: { h: '9. Contacto', p: 'Preguntas sobre los términos: docthink@alegant.eu' },
       lnks: { privacy: 'Política de privacidad', disclaimer: 'Aviso legal', back: '← Volver a la aplicación' },
     },
     disclaimer: {
@@ -579,7 +579,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Ley aplicable', p: 'Este aviso se rige por la legislación de la República Checa. Todos los litigios se resolverán ante los tribunales competentes de la República Checa.' },
-      contact: { h: '6. Contacto', p: 'Preguntas: info@docthink.app' },
+      contact: { h: '6. Contacto', p: 'Preguntas: docthink@alegant.eu' },
       lnks: { privacy: 'Política de privacidad', back: '← Volver a la aplicación' },
     },
   },
@@ -587,7 +587,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   it: {
     privacy: {
       title: 'Informativa sulla privacy', updated: 'Ultimo aggiornamento: 11 maggio 2025',
-      op: { h: '1. Titolare', p: 'DocThink è gestito come progetto individuale. Contatto: info@docthink.app' },
+      op: { h: '1. Titolare', p: 'DocThink è gestito da Michal Svoboda. Contatto: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. Quali dati trattiamo',
         items: [
@@ -608,13 +608,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookie', p: 'Utilizziamo solo i cookie tecnici necessari per il login e il funzionamento dell\'applicazione. Non utilizziamo cookie pubblicitari o di tracciamento.' },
-      rights: { h: '6. I tuoi diritti', p: 'Hai il diritto di accedere ai tuoi dati, correggerli o cancellarli. Invia la tua richiesta a info@docthink.app. L\'account può essere eliminato direttamente nell\'applicazione.' },
+      rights: { h: '6. I tuoi diritti', p: 'Hai il diritto di accedere ai tuoi dati, correggerli o cancellarli. Invia la tua richiesta a docthink@alegant.eu. L\'account può essere eliminato direttamente nell\'applicazione.' },
       security: { h: '7. Sicurezza', p: 'Tutte le comunicazioni sono crittografate tramite HTTPS. I documenti non vengono archiviati a lungo termine sui nostri server.' },
-      contact: { h: '8. Contatto', p: 'Domande sulla protezione dei dati: info@docthink.app' },
+      contact: { h: '8. Contatto', p: 'Domande sulla protezione dei dati: docthink@alegant.eu' },
     },
     terms: {
       title: 'Termini di utilizzo', updated: 'Ultimo aggiornamento: 26 maggio 2025',
-      op: { h: '1. Titolare', p: 'DocThink è gestito come progetto individuale. Contatto: info@docthink.app. Utilizzando il servizio, accetti questi termini.' },
+      op: { h: '1. Titolare', p: 'DocThink è gestito da Michal Svoboda. Contatto: docthink@alegant.eu, tel.: +420 608 492 555. Utilizzando il servizio, accetti questi termini.' },
       service: { h: '2. Descrizione del servizio', p: 'DocThink è uno strumento IA per l\'analisi di contratti e documenti. Il servizio identifica clausole rischiose, disposizioni mancanti e genera raccomandazioni. I risultati sono puramente informativi e non costituiscono consulenza legale.' },
       account: {
         h: '3. Account utente e crediti',
@@ -639,7 +639,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Disponibilità del servizio', p: 'Il titolare si impegna a garantire un servizio continuo ma non può escludere interruzioni dovute a manutenzione o problemi tecnici. Il titolare si riserva il diritto di sospendere o terminare il servizio in qualsiasi momento.' },
       changes: { h: '7. Modifiche ai termini', p: 'Il titolare si riserva il diritto di modificare questi termini in qualsiasi momento. Gli utenti registrati saranno informati delle modifiche significative via email. L\'uso continuato del servizio dopo le modifiche costituisce accettazione dei nuovi termini.' },
       law: { h: '8. Legge applicabile', p: 'Questi termini sono regolati dalla legge della Repubblica Ceca. Eventuali controversie saranno risolte davanti ai tribunali competenti della Repubblica Ceca.' },
-      contact: { h: '9. Contatto', p: 'Domande sui termini: info@docthink.app' },
+      contact: { h: '9. Contatto', p: 'Domande sui termini: docthink@alegant.eu' },
       lnks: { privacy: 'Informativa sulla privacy', disclaimer: 'Avviso legale', back: '← Torna all\'applicazione' },
     },
     disclaimer: {
@@ -669,7 +669,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Legge applicabile', p: 'Questo avviso è regolato dalla legge della Repubblica Ceca. Tutte le controversie saranno risolte davanti ai tribunali competenti della Repubblica Ceca.' },
-      contact: { h: '6. Contatto', p: 'Domande: info@docthink.app' },
+      contact: { h: '6. Contatto', p: 'Domande: docthink@alegant.eu' },
       lnks: { privacy: 'Informativa sulla privacy', back: '← Torna all\'applicazione' },
     },
   },
@@ -677,7 +677,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   pl: {
     privacy: {
       title: 'Polityka prywatności', updated: 'Ostatnia aktualizacja: 11 maja 2025',
-      op: { h: '1. Operator', p: 'DocThink jest prowadzony jako indywidualny projekt. Kontakt: info@docthink.app' },
+      op: { h: '1. Operator', p: 'DocThink jest prowadzony przez Michala Svobodę. Kontakt: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. Jakie dane przetwarzamy',
         items: [
@@ -698,13 +698,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Pliki cookie', p: 'Używamy tylko technicznych plików cookie niezbędnych do logowania i działania aplikacji. Nie używamy reklamowych ani śledzących plików cookie.' },
-      rights: { h: '6. Twoje prawa', p: 'Masz prawo dostępu do swoich danych, ich poprawienia lub usunięcia. Wyślij prośbę na info@docthink.app. Konto można usunąć bezpośrednio w aplikacji.' },
+      rights: { h: '6. Twoje prawa', p: 'Masz prawo dostępu do swoich danych, ich poprawienia lub usunięcia. Wyślij prośbę na docthink@alegant.eu. Konto można usunąć bezpośrednio w aplikacji.' },
       security: { h: '7. Bezpieczeństwo', p: 'Cała komunikacja jest szyfrowana przez HTTPS. Dokumenty nie są długoterminowo przechowywane na naszych serwerach.' },
-      contact: { h: '8. Kontakt', p: 'Pytania dotyczące ochrony danych: info@docthink.app' },
+      contact: { h: '8. Kontakt', p: 'Pytania dotyczące ochrony danych: docthink@alegant.eu' },
     },
     terms: {
       title: 'Warunki korzystania', updated: 'Ostatnia aktualizacja: 26 maja 2025',
-      op: { h: '1. Operator', p: 'DocThink jest prowadzony jako indywidualny projekt. Kontakt: info@docthink.app. Korzystając z usługi, akceptujesz niniejsze warunki.' },
+      op: { h: '1. Operator', p: 'DocThink jest prowadzony przez Michala Svobodę. Kontakt: docthink@alegant.eu, tel.: +420 608 492 555. Korzystając z usługi, akceptujesz niniejsze warunki.' },
       service: { h: '2. Opis usługi', p: 'DocThink jest narzędziem AI do analizy umów i dokumentów. Usługa identyfikuje ryzykowne klauzule, brakujące postanowienia i generuje rekomendacje. Wyniki mają charakter wyłącznie informacyjny i nie stanowią porady prawnej.' },
       account: {
         h: '3. Konto użytkownika i kredyty',
@@ -729,7 +729,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Dostępność usługi', p: 'Operator stara się zapewnić ciągłe działanie, ale nie wyklucza przerw z powodu konserwacji lub problemów technicznych. Operator zastrzega sobie prawo do zawieszenia lub zakończenia usługi w dowolnym momencie.' },
       changes: { h: '7. Zmiany warunków', p: 'Operator zastrzega sobie prawo do zmiany warunków w dowolnym momencie. Zarejestrowani użytkownicy będą informowani o istotnych zmianach pocztą elektroniczną. Dalsze korzystanie z usługi po zmianach oznacza akceptację nowych warunków.' },
       law: { h: '8. Prawo właściwe', p: 'Niniejsze warunki podlegają prawu Republiki Czeskiej. Ewentualne spory będą rozstrzygane przed właściwymi sądami Republiki Czeskiej.' },
-      contact: { h: '9. Kontakt', p: 'Pytania dotyczące warunków: info@docthink.app' },
+      contact: { h: '9. Kontakt', p: 'Pytania dotyczące warunków: docthink@alegant.eu' },
       lnks: { privacy: 'Polityka prywatności', disclaimer: 'Informacja prawna', back: '← Powrót do aplikacji' },
     },
     disclaimer: {
@@ -759,7 +759,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Prawo właściwe', p: 'Niniejsza informacja podlega prawu Republiki Czeskiej. Wszystkie spory będą rozstrzygane przed właściwymi sądami Republiki Czeskiej.' },
-      contact: { h: '6. Kontakt', p: 'Pytania: info@docthink.app' },
+      contact: { h: '6. Kontakt', p: 'Pytania: docthink@alegant.eu' },
       lnks: { privacy: 'Polityka prywatności', back: '← Powrót do aplikacji' },
     },
   },
@@ -767,7 +767,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   nl: {
     privacy: {
       title: 'Privacybeleid', updated: 'Laatste update: 11 mei 2025',
-      op: { h: '1. Beheerder', p: 'DocThink wordt beheerd als een individueel project. Contact: info@docthink.app' },
+      op: { h: '1. Beheerder', p: 'DocThink wordt beheerd door Michal Svoboda. Contact: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. Welke gegevens we verwerken',
         items: [
@@ -788,13 +788,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'We gebruiken alleen technisch noodzakelijke cookies voor inloggen en het functioneren van de applicatie. We gebruiken geen advertentie- of trackingcookies.' },
-      rights: { h: '6. Uw rechten', p: 'U heeft het recht om uw gegevens in te zien, te corrigeren of te verwijderen. Stuur uw verzoek naar info@docthink.app. Het account kan direct in de applicatie worden verwijderd.' },
+      rights: { h: '6. Uw rechten', p: 'U heeft het recht om uw gegevens in te zien, te corrigeren of te verwijderen. Stuur uw verzoek naar docthink@alegant.eu. Het account kan direct in de applicatie worden verwijderd.' },
       security: { h: '7. Beveiliging', p: 'Alle communicatie is versleuteld via HTTPS. Documenten worden niet langdurig op onze servers opgeslagen.' },
-      contact: { h: '8. Contact', p: 'Vragen over gegevensbescherming: info@docthink.app' },
+      contact: { h: '8. Contact', p: 'Vragen over gegevensbescherming: docthink@alegant.eu' },
     },
     terms: {
       title: 'Gebruiksvoorwaarden', updated: 'Laatste update: 26 mei 2025',
-      op: { h: '1. Beheerder', p: 'DocThink wordt beheerd als een individueel project. Contact: info@docthink.app. Door gebruik te maken van de service gaat u akkoord met deze voorwaarden.' },
+      op: { h: '1. Beheerder', p: 'DocThink wordt beheerd door Michal Svoboda. Contact: docthink@alegant.eu, tel.: +420 608 492 555. Door gebruik te maken van de service gaat u akkoord met deze voorwaarden.' },
       service: { h: '2. Beschrijving van de service', p: 'DocThink is een AI-tool voor het analyseren van contracten en documenten. De service identificeert riskante clausules, ontbrekende bepalingen en genereert aanbevelingen. De resultaten zijn uitsluitend informatief en vormen geen juridisch advies.' },
       account: {
         h: '3. Gebruikersaccount en credits',
@@ -819,7 +819,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Beschikbaarheid van de service', p: 'De beheerder streeft naar een continue service maar kan onderbrekingen door onderhoud of technische problemen niet uitsluiten. De beheerder behoudt zich het recht voor om de service op elk moment te onderbreken of te beëindigen.' },
       changes: { h: '7. Wijzigingen in de voorwaarden', p: 'De beheerder behoudt zich het recht voor om deze voorwaarden op elk moment te wijzigen. Geregistreerde gebruikers worden via e-mail op de hoogte gesteld van belangrijke wijzigingen. Voortgezet gebruik van de service na wijzigingen houdt acceptatie van de nieuwe voorwaarden in.' },
       law: { h: '8. Toepasselijk recht', p: 'Deze voorwaarden worden beheerst door het recht van de Tsjechische Republiek. Eventuele geschillen worden beslecht voor de bevoegde rechtbanken van de Tsjechische Republiek.' },
-      contact: { h: '9. Contact', p: 'Vragen over de voorwaarden: info@docthink.app' },
+      contact: { h: '9. Contact', p: 'Vragen over de voorwaarden: docthink@alegant.eu' },
       lnks: { privacy: 'Privacybeleid', disclaimer: 'Juridische mededeling', back: '← Terug naar app' },
     },
     disclaimer: {
@@ -849,7 +849,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Toepasselijk recht', p: 'Deze mededeling wordt beheerst door het recht van de Tsjechische Republiek. Alle geschillen worden beslecht voor de bevoegde rechtbanken van de Tsjechische Republiek.' },
-      contact: { h: '6. Contact', p: 'Vragen: info@docthink.app' },
+      contact: { h: '6. Contact', p: 'Vragen: docthink@alegant.eu' },
       lnks: { privacy: 'Privacybeleid', back: '← Terug naar app' },
     },
   },
@@ -857,7 +857,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
   pt: {
     privacy: {
       title: 'Política de privacidade', updated: 'Última atualização: 11 de maio de 2025',
-      op: { h: '1. Operador', p: 'DocThink é operado como um projeto individual. Contacto: info@docthink.app' },
+      op: { h: '1. Operador', p: 'DocThink é operado por Michal Svoboda. Contacto: docthink@alegant.eu, tel.: +420 608 492 555' },
       data: {
         h: '2. Que dados tratamos',
         items: [
@@ -878,13 +878,13 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       cookies: { h: '5. Cookies', p: 'Usamos apenas cookies técnicos necessários para o login e funcionamento da aplicação. Não usamos cookies publicitários ou de rastreamento.' },
-      rights: { h: '6. Os seus direitos', p: 'Tem o direito de aceder aos seus dados, corrigi-los ou eliminá-los. Envie o seu pedido para info@docthink.app. A conta pode ser eliminada diretamente na aplicação.' },
+      rights: { h: '6. Os seus direitos', p: 'Tem o direito de aceder aos seus dados, corrigi-los ou eliminá-los. Envie o seu pedido para docthink@alegant.eu. A conta pode ser eliminada diretamente na aplicação.' },
       security: { h: '7. Segurança', p: 'Todas as comunicações são encriptadas via HTTPS. Os documentos não são armazenados a longo prazo nos nossos servidores.' },
-      contact: { h: '8. Contacto', p: 'Questões sobre proteção de dados: info@docthink.app' },
+      contact: { h: '8. Contacto', p: 'Questões sobre proteção de dados: docthink@alegant.eu' },
     },
     terms: {
       title: 'Termos de utilização', updated: 'Última atualização: 26 de maio de 2025',
-      op: { h: '1. Operador', p: 'DocThink é operado como um projeto individual. Contacto: info@docthink.app. Ao usar o serviço, concorda com estes termos.' },
+      op: { h: '1. Operador', p: 'DocThink é operado por Michal Svoboda. Contacto: docthink@alegant.eu, tel.: +420 608 492 555. Ao usar o serviço, concorda com estes termos.' },
       service: { h: '2. Descrição do serviço', p: 'DocThink é uma ferramenta IA para análise de contratos e documentos. O serviço identifica cláusulas de risco, disposições em falta e gera recomendações. Os resultados são puramente informativos e não constituem aconselhamento jurídico.' },
       account: {
         h: '3. Conta de utilizador e créditos',
@@ -909,7 +909,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
       avail: { h: '6. Disponibilidade do serviço', p: 'O operador esforça-se por garantir um serviço contínuo mas não pode excluir interrupções por manutenção ou problemas técnicos. O operador reserva-se o direito de suspender ou terminar o serviço a qualquer momento.' },
       changes: { h: '7. Alterações aos termos', p: 'O operador reserva-se o direito de alterar estes termos a qualquer momento. Os utilizadores registados serão notificados de alterações significativas por e-mail. O uso continuado do serviço após as alterações constitui aceitação dos novos termos.' },
       law: { h: '8. Lei aplicável', p: 'Estes termos são regidos pela lei da República Checa. Quaisquer litígios serão resolvidos nos tribunais competentes da República Checa.' },
-      contact: { h: '9. Contacto', p: 'Questões sobre os termos: info@docthink.app' },
+      contact: { h: '9. Contacto', p: 'Questões sobre os termos: docthink@alegant.eu' },
       lnks: { privacy: 'Política de privacidade', disclaimer: 'Aviso legal', back: '← Voltar à aplicação' },
     },
     disclaimer: {
@@ -939,7 +939,7 @@ const legalTranslations: Partial<Record<string, LegalT>> = {
         ],
       },
       law: { h: '5. Lei aplicável', p: 'Este aviso é regido pela lei da República Checa. Todos os litígios serão resolvidos nos tribunais competentes da República Checa.' },
-      contact: { h: '6. Contacto', p: 'Questões: info@docthink.app' },
+      contact: { h: '6. Contacto', p: 'Questões: docthink@alegant.eu' },
       lnks: { privacy: 'Política de privacidade', back: '← Voltar à aplicação' },
     },
   },

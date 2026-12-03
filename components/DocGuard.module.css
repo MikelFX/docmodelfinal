@@ -13,18 +13,6 @@
 }
 
 /* ── KEYFRAMES ── */
-@keyframes scanLine {
-  0%   { top: 0%;   opacity: 0; }
-  5%   { opacity: 1; }
-  95%  { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
-@keyframes pulseShield {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(127,119,221,0.4), 0 0 40px rgba(127,119,221,0.2); }
-  50%       { box-shadow: 0 0 0 20px rgba(127,119,221,0), 0 0 80px rgba(127,119,221,0.4); }
-}
-
 @keyframes riskSlideIn {
   from { opacity: 0; transform: translateX(-20px); }
   to   { opacity: 1; transform: translateX(0); }
@@ -46,11 +34,6 @@
   0%, 100% { transform: translate(0, 0) scale(1); }
   33%       { transform: translate(10px, -15px) scale(1.02); }
   66%       { transform: translate(-8px, 8px) scale(0.98); }
-}
-
-@keyframes orbitDot {
-  from { transform: rotate(var(--start)) translateX(52px) rotate(calc(-1 * var(--start))); }
-  to   { transform: rotate(calc(var(--start) + 360deg)) translateX(52px) rotate(calc(-1 * (var(--start) + 360deg))); }
 }
 
 @keyframes fadeIn {
@@ -263,130 +246,7 @@
   background: rgba(127,119,221,0.1);
 }
 
-/* ── ANALYZING SCREEN ── */
-.analyzingScreen {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 32px;
-  padding: 40px 20px;
-}
-
-.scannerWrap {
-  position: relative;
-  width: 140px;
-  height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.shieldCircle {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(127,119,221,0.15) 0%, rgba(127,119,221,0.05) 60%, transparent 100%);
-  border: 1.5px solid rgba(127,119,221,0.3);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: pulseShield 2s ease-in-out infinite;
-  position: relative;
-  overflow: hidden;
-}
-
-.shieldIcon {
-  font-size: 48px;
-  line-height: 1;
-  position: relative;
-  z-index: 1;
-}
-
-.scanLineAnim {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #7F77DD, #a89cf0, #7F77DD, transparent);
-  animation: scanLine 2s linear infinite;
-  z-index: 2;
-  border-radius: 1px;
-  box-shadow: 0 0 10px rgba(127,119,221,0.8);
-}
-
-.orbitDot {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #7F77DD;
-  animation: orbitDot 3s linear infinite;
-  top: 50%;
-  left: 50%;
-  margin: -4px 0 0 -4px;
-}
-
-.orbitDot:nth-child(1) { --start: 0deg;   background: #7F77DD; opacity: 0.9; }
-.orbitDot:nth-child(2) { --start: 120deg; background: #a89cf0; opacity: 0.7; animation-delay: -1s; }
-.orbitDot:nth-child(3) { --start: 240deg; background: #6366f1; opacity: 0.5; animation-delay: -2s; }
-
-.analyzingText {
-  text-align: center;
-}
-
-.analyzingTitle {
-  font-size: 20px;
-  font-weight: 700;
-  color: #e8e6f0;
-  margin: 0 0 8px;
-}
-
-.analyzingSubtitle {
-  font-size: 14px;
-  color: #6e6a8a;
-  margin: 0;
-}
-
-.analyzingSteps {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  max-width: 280px;
-}
-
-.stepItem {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: #555080;
-  animation: fadeIn 0.4s ease both;
-}
-
-.stepItem:nth-child(1) { animation-delay: 0.3s; }
-.stepItem:nth-child(2) { animation-delay: 1.2s; }
-.stepItem:nth-child(3) { animation-delay: 2.1s; }
-
-.stepDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #2a2640;
-  flex-shrink: 0;
-  transition: background 0.3s;
-}
-
-.stepItemActive .stepDot {
-  background: #7F77DD;
-  box-shadow: 0 0 8px rgba(127,119,221,0.6);
-}
-
-.stepItemActive {
-  color: #c8c4e8;
-}
+/* ── ANALYZING SCREEN ── handled by AnalysisLoader component ── */
 
 /* ── RESULT SCREEN ── */
 .resultScreen {
@@ -954,7 +814,7 @@
   gap: 7px;
 }
 
-.navLogoIcon { font-size: 20px; }
+.navLogoIcon { display: flex; align-items: center; }
 
 .navLogoText {
   font-size: 16px;

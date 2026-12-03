@@ -23,8 +23,8 @@ export default function PrivacyPage() {
 
       <section style={SEC}>
         <h2 style={H2}>{l.op.h}</h2>
-        <p>{l.op.p.replace('info@docthink.app', '')}
-          <a href="mailto:info@docthink.app" style={LINK}>info@docthink.app</a>
+        <p>{l.op.p.replace('docthink@alegant.eu', '')}
+          <a href="mailto:docthink@alegant.eu" style={LINK}>docthink@alegant.eu</a>
         </p>
       </section>
 
@@ -61,9 +61,9 @@ export default function PrivacyPage() {
       <section style={SEC}>
         <h2 style={H2}>{l.rights.h}</h2>
         <p>
-          {l.rights.p.split('info@docthink.app')[0]}
-          <a href="mailto:info@docthink.app" style={LINK}>info@docthink.app</a>
-          {l.rights.p.split('info@docthink.app')[1]}
+          {l.rights.p.split('docthink@alegant.eu')[0]}
+          <a href="mailto:docthink@alegant.eu" style={LINK}>docthink@alegant.eu</a>
+          {l.rights.p.split('docthink@alegant.eu')[1]}
         </p>
       </section>
 
@@ -75,8 +75,8 @@ export default function PrivacyPage() {
       <section>
         <h2 style={H2}>{l.contact.h}</h2>
         <p>
-          {l.contact.p.split('info@docthink.app')[0]}
-          <a href="mailto:info@docthink.app" style={LINK}>info@docthink.app</a>
+          {l.contact.p.split('docthink@alegant.eu')[0]}
+          <a href="mailto:docthink@alegant.eu" style={LINK}>docthink@alegant.eu</a>
         </p>
       </section>
     </main>
