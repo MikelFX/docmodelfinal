@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useUser } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation'
 import styles from './page.module.css'
+import DTLogo from '@/components/DTLogo'
 
 export default function WelcomePage() {
   const { user, isLoaded } = useUser()
@@ -62,7 +63,7 @@ export default function WelcomePage() {
   return (
     <div className={styles.wrap}>
       <div className={styles.card}>
-        <div className={styles.shield}>🛡️</div>
+        <div className={styles.shield}><DTLogo size={56} /></div>
         <h1 className={styles.title}>
           {user?.firstName ? `Vítej, ${user.firstName}!` : 'Vítej v DocThink!'}
         </h1>

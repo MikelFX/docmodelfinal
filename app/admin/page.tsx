@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import styles from './page.module.css'
+import DTLogo from '@/components/DTLogo'
 
 interface Stats {
   total: number
@@ -39,7 +40,7 @@ export default function AdminPage() {
     return (
       <div className={styles.login}>
         <div className={styles.loginCard}>
-          <div className={styles.loginLogo}>🛡️</div>
+          <div className={styles.loginLogo}><DTLogo size={48} /></div>
           <h1 className={styles.loginTitle}>Admin</h1>
           <input
             className={styles.input}
@@ -65,7 +66,7 @@ export default function AdminPage() {
   return (
     <div className={styles.wrap}>
       <nav className={styles.nav}>
-        <span className={styles.navTitle}>🛡️ DocThink Admin</span>
+        <span className={styles.navTitle}><DTLogo size={20} /> DocThink Admin</span>
         <button className={styles.refreshBtn} onClick={() => fetchStats(secret)} disabled={loading}>
           {loading ? '…' : '↻ Obnovit'}
         </button>

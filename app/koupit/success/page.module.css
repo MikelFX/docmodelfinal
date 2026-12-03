@@ -1,6 +1,6 @@
 .wrap {
   min-height: 100vh;
-  background: #0a0a0f;
+  background: var(--dt-s1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -8,8 +8,8 @@
 }
 
 .card {
-  background: #0d0b18;
-  border: 0.5px solid #1e1b2e;
+  background: var(--dt-s2);
+  border: 0.5px solid var(--dt-line);
   border-radius: 16px;
   padding: 48px 40px;
   text-align: center;
@@ -25,25 +25,25 @@
 .title {
   font-size: 22px;
   font-weight: 500;
-  color: #e8e6f0;
+  color: var(--dt-fg);
   margin-bottom: 12px;
   letter-spacing: -0.3px;
 }
 
 .sub {
   font-size: 14px;
-  color: #666;
+  color: var(--dt-fg4);
   line-height: 1.7;
   margin-bottom: 28px;
 }
 
 .sub strong {
-  color: #AFA9EC;
+  color: var(--dt-acc-hi);
 }
 
 .btn {
-  background: #7F77DD;
-  color: #fff;
+  background: var(--dt-acc);
+  color: var(--dt-acc-ink);
   border: none;
   border-radius: 8px;
   padding: 12px 28px;
@@ -53,4 +53,4 @@
   cursor: pointer;
   transition: background 0.15s;
 }
-.btn:hover { background: #534AB7; }
+.btn:hover { background: var(--dt-acc); }

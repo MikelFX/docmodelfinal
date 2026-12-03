@@ -133,7 +133,8 @@ export async function POST(req: NextRequest) {
     if (typeof userMessage !== 'string' || userMessage.trim().length === 0 || userMessage.length > 2000) {
       return NextResponse.json({ error: 'Invalid message.' }, { status: 400 })
     }
-    if (!content && !imageBase64) {
+    const hasPages = Array.isArray(pages) && pages.length > 0
+    if (!content && !imageBase64 && !hasPages) {
       return NextResponse.json({ error: 'Missing document.' }, { status: 400 })
     }
 

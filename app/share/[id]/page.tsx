@@ -2,6 +2,7 @@ import { Redis } from '@upstash/redis'
 import { notFound } from 'next/navigation'
 import styles from './page.module.css'
 import type { Metadata } from 'next'
+import DTLogo from '@/components/DTLogo'
 
 const redis = process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN
   ? new Redis({ url: process.env.KV_REST_API_URL, token: process.env.KV_REST_API_TOKEN })
@@ -42,7 +43,7 @@ export default async function SharePage({ params }: { params: Promise<{ id: stri
   return (
     <div className={styles.wrap}>
       <nav className={styles.nav}>
-        <div className={styles.logo}>🛡️ DocThink</div>
+        <div className={styles.logo}><DTLogo size={24} /> DocThink</div>
         <a href="/app" className={styles.tryBtn}>Analyzovat svou smlouvu →</a>
       </nav>
 

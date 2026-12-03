@@ -1,7 +1,7 @@
 .wrap {
   min-height: 100dvh;
-  background: #0e0d1a;
-  color: #e8e6f0;
+  background: var(--dt-s2);
+  color: var(--dt-fg);
 }
 
 .nav {
@@ -9,10 +9,10 @@
   align-items: center;
   justify-content: space-between;
   padding: 14px 20px;
-  border-bottom: 0.5px solid rgba(127,119,221,0.15);
+  border-bottom: 0.5px solid rgb(var(--dt-acc-rgb) / 0.15);
   position: sticky;
   top: 0;
-  background: rgba(14,13,26,0.92);
+  background: rgb(var(--dt-bg-rgb) / 0.92);
   backdrop-filter: blur(10px);
   z-index: 10;
 }
@@ -20,21 +20,21 @@
 .logo {
   font-size: 16px;
   font-weight: 700;
-  color: #e8e6f0;
+  color: var(--dt-fg);
 }
 
 .tryBtn {
   font-size: 12px;
   font-weight: 600;
-  color: #7F77DD;
+  color: var(--dt-acc-text);
   text-decoration: none;
   padding: 7px 14px;
-  border: 0.5px solid rgba(127,119,221,0.35);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.35);
   border-radius: 20px;
   transition: background 0.15s;
 }
 
-.tryBtn:hover { background: rgba(127,119,221,0.1); }
+.tryBtn:hover { background: rgb(var(--dt-acc-rgb) / 0.1); }
 
 .content {
   max-width: 560px;
@@ -47,7 +47,7 @@
 
 .docName {
   font-size: 13px;
-  color: #9d97c4;
+  color: var(--dt-fg2);
   margin: 0;
 }
 
@@ -56,8 +56,8 @@
   align-items: center;
   gap: 12px;
   padding: 20px;
-  background: rgba(127,119,221,0.06);
-  border: 0.5px solid rgba(127,119,221,0.2);
+  background: rgb(var(--dt-acc-rgb) / 0.06);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.2);
   border-radius: 16px;
 }
 
@@ -68,17 +68,17 @@
   font-weight: 700;
 }
 
-.vc_green { color: #22c55e; }
-.vc_yellow { color: #f59e0b; }
-.vc_red { color: #ef4444; }
+.vc_green { color: var(--dt-ok-text); }
+.vc_yellow { color: var(--dt-warn-text); }
+.vc_red { color: var(--dt-danger-text); }
 
 .summary {
   font-size: 14px;
-  color: #c8c4e8;
+  color: var(--dt-fg2);
   line-height: 1.6;
   margin: 0;
   padding: 16px;
-  background: rgba(127,119,221,0.04);
+  background: rgb(var(--dt-acc-rgb) / 0.04);
   border-radius: 12px;
 }
 
@@ -91,7 +91,7 @@
 .sectionTitle {
   font-size: 12px;
   font-weight: 700;
-  color: #9d97c4;
+  color: var(--dt-fg2);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin: 0;
@@ -99,7 +99,7 @@
 
 .sectionText {
   font-size: 14px;
-  color: #c8c4e8;
+  color: var(--dt-fg2);
   line-height: 1.5;
   margin: 0;
 }
@@ -113,41 +113,41 @@
 }
 
 .risk_red {
-  background: rgba(239,68,68,0.07);
-  border: 0.5px solid rgba(239,68,68,0.25);
+  background: rgb(var(--dt-danger-rgb) / 0.07);
+  border: 0.5px solid rgb(var(--dt-danger-rgb) / 0.25);
 }
 
 .risk_yellow {
-  background: rgba(245,158,11,0.07);
-  border: 0.5px solid rgba(245,158,11,0.25);
+  background: rgb(var(--dt-warn-rgb) / 0.07);
+  border: 0.5px solid rgb(var(--dt-warn-rgb) / 0.25);
 }
 
 .riskTitle {
   font-size: 13px;
   font-weight: 600;
-  color: #e8e6f0;
+  color: var(--dt-fg);
   margin: 0;
 }
 
 .riskDesc {
   font-size: 13px;
-  color: #9d97c4;
+  color: var(--dt-fg2);
   line-height: 1.4;
   margin: 0;
 }
 
 .missingItem {
   font-size: 13px;
-  color: #9d97c4;
+  color: var(--dt-fg2);
   padding: 6px 0;
-  border-bottom: 0.5px solid rgba(127,119,221,0.08);
+  border-bottom: 0.5px solid rgb(var(--dt-acc-rgb) / 0.08);
 }
 
 .cta {
   margin-top: 8px;
   padding: 24px 20px;
-  background: rgba(127,119,221,0.08);
-  border: 0.5px solid rgba(127,119,221,0.2);
+  background: rgb(var(--dt-acc-rgb) / 0.08);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.2);
   border-radius: 16px;
   display: flex;
   flex-direction: column;
@@ -158,15 +158,15 @@
 .ctaText {
   font-size: 15px;
   font-weight: 600;
-  color: #e8e6f0;
+  color: var(--dt-fg);
   margin: 0;
   text-align: center;
 }
 
 .ctaBtn {
   padding: 12px 28px;
-  background: #7F77DD;
-  color: #fff;
+  background: var(--dt-acc);
+  color: var(--dt-acc-ink);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -178,6 +178,6 @@
 
 .ctaSub {
   font-size: 11px;
-  color: #6b6894;
+  color: var(--dt-fg3);
   margin: 0;
 }

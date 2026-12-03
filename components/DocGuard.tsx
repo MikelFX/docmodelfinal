@@ -9,6 +9,8 @@ import { getDGT } from '@/lib/i18n-dg'
 import ShareButtons from './ShareButtons'
 import HistoryScreen from './HistoryScreen'
 import { saveToHistory } from '@/lib/analysisHistory'
+import DTLogo from './DTLogo'
+import AnalysisLoader from './AnalysisLoader'
 
 const FREE_LIMIT = 3
 const FREE_KEY = 'docguard_free_uses'
@@ -334,6 +336,7 @@ export default function DocGuard() {
           content: docContent || undefined,
           imageBase64: docImageBase64 || undefined,
           imageType: docImageType || undefined,
+          pages: pages.length > 0 ? pages : undefined,
           chatHistory: history,
           userMessage: userMsg,
         }),
@@ -378,7 +381,7 @@ export default function DocGuard() {
     } finally {
       setChatLoading(false)
     }
-  }, [chatInput, chatLoading, chatMessages, docContent, docImageBase64, docImageType])
+  }, [chatInput, chatLoading, chatMessages, docContent, docImageBase64, docImageType, pages])
 
   // Auto-save every completed analysis to IndexedDB history
   useEffect(() => {
@@ -468,7 +471,7 @@ export default function DocGuard() {
       {/* ── GLOBAL NAV (all screens) ── */}
       <nav className={styles.nav}>
         <div className={styles.navLogo}>
-          <span className={styles.navLogoIcon}>🛡️</span>
+          <DTLogo size={26} />
           <span className={styles.navLogoText}>DocThink</span>
         </div>
         <div className={styles.navRight}>
@@ -646,7 +649,7 @@ export default function DocGuard() {
             </p>
           )}
           {!isSignedIn && freeUsesLeft === 0 && (
-            <p className={styles.freeUsesNote} style={{ color: '#ef4444' }}>
+            <p className={styles.freeUsesNote} style={{ color: 'var(--dt-danger-text)' }}>
               {dg.freeExhausted}
             </p>
           )}
@@ -665,34 +668,12 @@ export default function DocGuard() {
 
       {/* ── ANALYZING ── */}
       {screen === 'analyzing' && (
-        <div className={styles.analyzingScreen}>
-          <div className={styles.scannerWrap}>
-            <div className={styles.shieldCircle}>
-              <span className={styles.shieldIcon}>🛡️</span>
-              <div className={styles.scanLineAnim} />
-            </div>
-            <div className={styles.orbitDot} />
-            <div className={styles.orbitDot} />
-            <div className={styles.orbitDot} />
-          </div>
-
-          <div className={styles.analyzingText}>
-            <h2 className={styles.analyzingTitle}>{dg.analyzingTitle}</h2>
-            <p className={styles.analyzingSubtitle}>{dg.analyzingSub}</p>
-          </div>
-
-          <div className={styles.analyzingSteps}>
-            {dg.steps.map((step, i) => (
-              <div
-                key={i}
-                className={`${styles.stepItem} ${analyzeStep >= i ? styles.stepItemActive : ''}`}
-              >
-                <div className={styles.stepDot} />
-                <span>{step}</span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <AnalysisLoader
+          currentStep={analyzeStep}
+          steps={dg.steps}
+          title={dg.analyzingTitle}
+          subtitle={dg.analyzingSub}
+        />
       )}
 
       {/* ── RESULT ── */}
@@ -827,7 +808,7 @@ export default function DocGuard() {
       {showPaywall && (
         <div className={styles.paywallOverlay} onClick={() => setShowPaywall(false)}>
           <div className={styles.paywallModal} onClick={e => e.stopPropagation()}>
-            <div className={styles.paywallShield}>🛡️</div>
+            <div className={styles.paywallShield}><DTLogo size={52} /></div>
             <h2 className={styles.paywallTitle}>
               {freeUsesLeft === 0 ? dg.paywallTitleLogin : dg.paywallTitle}
             </h2>
@@ -881,7 +862,7 @@ export default function DocGuard() {
       {showIosHint && (
         <div className={styles.installBanner}>
           <div className={styles.iosHint}>
-            <strong style={{color:'#e8e6f0', fontSize:14}}>Jak přidat na plochu:</strong>
+            <strong style={{color:'var(--dt-fg)', fontSize:14}}>Jak přidat na plochu:</strong>
             <p>1. Klepni na <strong>Sdílet</strong> ⎙ dole v Safari</p>
             <p>2. Vyber <strong>„Přidat na plochu"</strong></p>
             <p>3. Potvrď tlačítkem <strong>„Přidat"</strong></p>

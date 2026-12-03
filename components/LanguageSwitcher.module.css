@@ -13,25 +13,25 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  background: rgba(13, 11, 24, 0.92);
+  background: rgb(var(--dt-bg-rgb) / 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 0.5px solid rgba(127, 119, 221, 0.22);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.22);
   border-radius: 12px;
   padding: 9px 13px;
   cursor: pointer;
   font-family: inherit;
-  color: #7a76a8;
+  color: var(--dt-fg3);
   font-size: 12px;
   font-weight: 500;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(127, 119, 221, 0.1) inset;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), 0 1px 0 rgb(var(--dt-acc-rgb) / 0.1) inset;
   user-select: none;
 }
 .trigger:hover {
-  border-color: rgba(127, 119, 221, 0.45);
-  color: #c8c4e8;
-  box-shadow: 0 6px 28px rgba(127, 119, 221, 0.18), 0 4px 16px rgba(0, 0, 0, 0.4);
+  border-color: rgb(var(--dt-acc-rgb) / 0.45);
+  color: var(--dt-fg2);
+  box-shadow: 0 6px 28px rgb(var(--dt-acc-rgb) / 0.18), 0 4px 16px rgba(0, 0, 0, 0.4);
   transform: translateY(-1px);
 }
 
@@ -41,40 +41,40 @@
 .chevronOpen { transform: rotate(180deg); opacity: 0.8; }
 
 .menu {
-  background: rgba(10, 9, 18, 0.97);
+  background: rgb(var(--dt-bg-rgb) / 0.97);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 0.5px solid rgba(127, 119, 221, 0.2);
+  border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.2);
   border-radius: 14px;
   padding: 7px;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(127, 119, 221, 0.08);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 4px 16px rgb(var(--dt-acc-rgb) / 0.08);
   animation: menuIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: bottom right;
   max-height: 420px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(127, 119, 221, 0.2) transparent;
+  scrollbar-color: rgb(var(--dt-acc-rgb) / 0.2) transparent;
 }
 .menu::-webkit-scrollbar { width: 4px; }
 .menu::-webkit-scrollbar-track { background: transparent; }
-.menu::-webkit-scrollbar-thumb { background: rgba(127, 119, 221, 0.2); border-radius: 2px; }
+.menu::-webkit-scrollbar-thumb { background: rgb(var(--dt-acc-rgb) / 0.2); border-radius: 2px; }
 
 .menuSection {
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #2e2b42;
+  color: var(--dt-fg4);
   padding: 4px 10px 2px;
   user-select: none;
 }
 
 .menuDivider {
   height: 0.5px;
-  background: rgba(127, 119, 221, 0.08);
+  background: rgb(var(--dt-acc-rgb) / 0.08);
   margin: 4px 0;
 }
 
@@ -94,25 +94,25 @@
   cursor: pointer;
   font-family: inherit;
   font-size: 13px;
-  color: #5a5680;
+  color: var(--dt-fg4);
   transition: all 0.15s;
   white-space: nowrap;
   text-align: left;
   width: 100%;
 }
-.option:hover { background: rgba(127, 119, 221, 0.08); color: #c8c4e8; }
+.option:hover { background: rgb(var(--dt-acc-rgb) / 0.08); color: var(--dt-fg2); }
 .optionActive {
-  color: #AFA9EC !important;
-  background: rgba(127, 119, 221, 0.14) !important;
+  color: var(--dt-acc-hi) !important;
+  background: rgb(var(--dt-acc-rgb) / 0.14) !important;
   font-weight: 500;
 }
 
 .optionFlag { font-size: 17px; line-height: 1; }
 .optionLabel { flex: 1; }
-.optionCheck { font-size: 11px; color: #7F77DD; }
+.optionCheck { font-size: 11px; color: var(--dt-acc-text); }
 
 @media (max-width: 768px) {
-  .wrap { bottom: 82px; right: 14px; }
+  .wrap { bottom: 10px; right: 10px; }
   .trigger { padding: 7px 11px; font-size: 11px; }
   .menu { max-height: 340px; }
 }

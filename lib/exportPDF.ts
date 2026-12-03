@@ -114,7 +114,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 </style></head><body>
 
 <div class="page">
-  <div class="logo"><span style="font-size:24px">🛡️</span><span class="logo-text">DocThink</span></div>
+  <div class="logo"><span style="font-size:18px;font-weight:800;background:linear-gradient(135deg,#A85DFF,#7B2CBF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px">DT</span><span class="logo-text">DocThink</span></div>
   <div class="section-label">Contract Analysis Report</div>
   <div style="font-size:32px;font-weight:800;color:#1a1a2e;margin-bottom:14px">Analysis Complete</div>
   <div class="cover-doc">Document: <strong>${esc(docName)}</strong></div>
@@ -128,7 +128,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 </div>
 
 <div class="page">
-  <div class="logo"><span style="font-size:24px">🛡️</span><span class="logo-text">DocThink</span></div>
+  <div class="logo"><span style="font-size:18px;font-weight:800;background:linear-gradient(135deg,#A85DFF,#7B2CBF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px">DT</span><span class="logo-text">DocThink</span></div>
   <div class="section-label">Risk Assessment</div>
   <div class="page-title">Identified Risks</div>
   ${analysis.risks.length === 0
@@ -146,7 +146,7 @@ ${analysis.risks.slice(0, 10).map(r => `<tr class="row-${r.level}">
 </div>
 
 <div class="page">
-  <div class="logo"><span style="font-size:24px">🛡️</span><span class="logo-text">DocThink</span></div>
+  <div class="logo"><span style="font-size:18px;font-weight:800;background:linear-gradient(135deg,#A85DFF,#7B2CBF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px">DT</span><span class="logo-text">DocThink</span></div>
   <div class="section-label">Full Analysis</div>
   <div class="page-title">AI Interpretation</div>
   <div class="block"><div class="block-label">Summary</div><div class="block-text">${esc(analysis.summary)}</div></div>
@@ -157,7 +157,7 @@ ${analysis.risks.map(r => `<strong>${esc(r.title)}:</strong> ${esc(r.description
 </div>
 
 <div class="page">
-  <div class="logo"><span style="font-size:24px">🛡️</span><span class="logo-text">DocThink</span></div>
+  <div class="logo"><span style="font-size:18px;font-weight:800;background:linear-gradient(135deg,#A85DFF,#7B2CBF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px">DT</span><span class="logo-text">DocThink</span></div>
   <div class="section-label">Action Plan</div>
   <div class="page-title">What to Do Next</div>
   <div class="actions">${actions.map((a, i) => `<div class="action-item"><div class="action-num">${i + 1}</div><div>${esc(a)}</div></div>`).join('')}</div>
