@@ -31,9 +31,15 @@ async function trySpendCredit(userId: string): Promise<{ ok: boolean; credits: n
 async function checkRateLimit(identifier: string, limit: number): Promise<boolean> {
   if (!redis) return true
   const key = `rl:docguard:${identifier}`
-  const count = await redis.incr(key)
-  if (count === 1) await redis.expire(key, RATE_WINDOW_SEC)
-  return count <= limit
+  try {
+    const count = await redis.incr(key)
+    if (count === 1) await redis.expire(key, RATE_WINDOW_SEC)
+    return count <= limit
+  } catch (err) {
+    // the store being down must not take the whole analysis down with it
+    console.error('[docguard] rate limit store failed', err)
+    return true
+  }
 }
 
 function getClientIp(req: NextRequest): string {
@@ -95,6 +101,17 @@ FORMÁT — vrať POUZE tento JSON, bez jakéhokoliv textu před ani po něm, be
 }`
 
 export async function POST(req: NextRequest) {
+  try {
+    return await handle(req)
+  } catch (err) {
+    // an unhandled error used to end as an empty 500, which the app showed as
+    // "Unexpected end of JSON input"
+    console.error('[docguard] failed', err)
+    return NextResponse.json({ error: 'Analýza se nepovedla. Zkuste to prosím znovu za chvíli.' }, { status: 500 })
+  }
+}
+
+async function handle(req: NextRequest) {
   if (!process.env.ANTHROPIC_API_KEY) {
     return NextResponse.json({ error: 'Service unavailable.' }, { status: 503 })
   }
