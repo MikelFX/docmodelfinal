@@ -246,7 +246,7 @@ export default function DocGuard() {
         body: JSON.stringify(body),
       })
 
-      const data = await res.json()
+      const data = await res.json().catch(() => ({ error: 'Analýza se nepovedla. Zkuste to prosím znovu za chvíli.' }))
 
       if (!res.ok) {
         setScreen('home')
@@ -343,7 +343,7 @@ export default function DocGuard() {
       })
 
       if (!res.ok) {
-        const data = await res.json()
+        const data = await res.json().catch(() => ({ error: 'Analýza se nepovedla. Zkuste to prosím znovu za chvíli.' }))
         setChatMessages(prev => {
           const updated = [...prev]
           updated[updated.length - 1] = { role: 'assistant', content: data.error ?? 'Chyba odpovědi.' }
@@ -401,7 +401,7 @@ export default function DocGuard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ analysis, docName: docName || stagedFiles[0] || undefined }),
       })
-      const data = await res.json()
+      const data = await res.json().catch(() => ({ error: 'Analýza se nepovedla. Zkuste to prosím znovu za chvíli.' }))
       if (data.id) {
         const url = `${window.location.origin}/share/${data.id}`
         setShareUrl(url)
