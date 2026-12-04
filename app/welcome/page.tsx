@@ -77,7 +77,7 @@ export default function WelcomePage() {
         )}
 
         {referralApplied && (
-          <div className={styles.bonus}>🎁 +2 bonusové kredity za pozvánku přičteny!</div>
+          <div className={styles.bonus}>🎁 +1 kredit za pozvánku přičten!</div>
         )}
 
         <div className={styles.referral}>

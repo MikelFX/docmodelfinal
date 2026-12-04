@@ -563,3 +563,8 @@
 .headerBadge { border-radius: 4px; font-family: var(--dt-mono); font-weight: 500; letter-spacing: .14em; }
 .title { font-size: clamp(40px, 6vw, 72px); line-height: .92; }
 .planName { font-family: var(--dt-mono); }
+
+.needNote { margin: 0 auto 18px; max-width: 560px; padding: 12px 16px; border-radius: 12px; text-align: center; font-size: 14px; color: var(--dt-acc-hi); background: rgb(var(--dt-acc-rgb) / 0.1); border: 0.5px solid rgb(var(--dt-acc-rgb) / 0.25); }
+.currencyRow { display: flex; gap: 6px; justify-content: flex-end; margin-top: 10px; }
+.currencyBtn { min-width: 44px; min-height: 36px; border-radius: 10px; border: 0.5px solid var(--dt-line); background: transparent; color: var(--dt-fg3); font: inherit; font-size: 13px; cursor: pointer; }
+.currencyOn { color: var(--dt-acc-hi); border-color: rgb(var(--dt-acc-rgb) / 0.4); background: rgb(var(--dt-acc-rgb) / 0.1); }

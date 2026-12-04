@@ -13,6 +13,8 @@ function SuccessContent() {
   const dg = getDGT(lang)
   const credits = parseInt(params.get('credits') || '0')
   const sessionId = params.get('session_id') || ''
+  const backRaw = params.get('back') || '/app'
+  const back = /^\/[A-Za-z0-9/_?=&.-]*$/.test(backRaw) && !backRaw.startsWith('//') ? backRaw : '/app'
   const [total, setTotal] = useState<number | null>(null)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState('')
@@ -94,10 +96,10 @@ function SuccessContent() {
         </p>
         <button
           className={styles.btn}
-          onClick={() => router.push('/')}
+          onClick={() => router.push(back)}
           disabled={!ready}
         >
-          {lang === 'cs' ? 'Zpět do DocThink →' : lang === 'de' ? 'Zurück zu DocThink →' : 'Back to DocThink →'}
+          {lang === 'cs' ? back.includes('an=') ? 'Zpět k rozboru →' : 'Zpět do DocThink →' : lang === 'de' ? 'Zurück zu DocThink →' : 'Back to DocThink →'}
         </button>
       </div>
     </div>
