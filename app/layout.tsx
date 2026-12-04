@@ -11,6 +11,15 @@ const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], varia
 const mono = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-mono', display: 'swap', preload: false })
 
 // Sets data-theme before the first paint: the stored choice, otherwise the system setting.
+// Tells Google the site's name and logo (shown next to the result in search).
+const JSON_LD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': 'https://docthink.app/#org', name: 'DocThink', url: 'https://docthink.app/', logo: { '@type': 'ImageObject', url: 'https://docthink.app/logo.png', width: 512, height: 512 } },
+    { '@type': 'WebSite', name: 'DocThink', url: 'https://docthink.app/', publisher: { '@id': 'https://docthink.app/#org' } },
+  ],
+})
+
 const THEME_SCRIPT = `try{var t=localStorage.getItem('dt:theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}`
 
 export const metadata: Metadata = {
@@ -40,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <head>
           <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
           <link rel="manifest" href="/manifest.json" />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
           <meta name="mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
