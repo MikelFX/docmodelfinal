@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
-import { addCredits } from '@/lib/credits'
-import { Redis } from '@upstash/redis'
+import { addCredits, claimSession, redis } from '@/lib/credits'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
-const REST_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
-const REST_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
-const redis = REST_URL && REST_TOKEN ? new Redis({ url: REST_URL, token: REST_TOKEN }) : null
 
 export async function POST(req: NextRequest) {
   const body = await req.text()
@@ -35,15 +31,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing metadata' }, { status: 400 })
     }
 
-    // Idempotency: skip if already processed by the verify endpoint
-    const idempotencyKey = `processed:${session.id}`
-    if (redis) {
-      const alreadyDone = await redis.get(idempotencyKey)
-      if (alreadyDone) {
-        console.log(`[webhook] Session ${session.id} already processed, skipping`)
-        return NextResponse.json({ received: true })
-      }
-      await redis.set(idempotencyKey, '1', { ex: 60 * 60 * 24 * 30 })
+    // Idempotency: the webhook and /verify both credit a session; only the first one counts
+    if (!(await claimSession(session.id))) {
+      return NextResponse.json({ received: true })
     }
 
     try {
@@ -51,6 +41,7 @@ export async function POST(req: NextRequest) {
       console.log(`[webhook] +${credits} credits for ${userId} → total ${newTotal}`)
     } catch (err: any) {
       console.error('[webhook] KV error:', err.message)
+      await redis?.del(`processed:${session.id}`).catch(() => {}) // let Stripe's retry credit it
       return NextResponse.json({ error: 'KV error' }, { status: 500 })
     }
   }

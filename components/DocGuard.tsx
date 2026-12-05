@@ -11,6 +11,8 @@ import HistoryScreen from './HistoryScreen'
 import { saveToHistory } from '@/lib/analysisHistory'
 import DTLogo from './DTLogo'
 import AnalysisLoader from './AnalysisLoader'
+import { sampleResult } from '@/lib/sample'
+import UnlockPanel, { UnlockWhat, FixOut, EmailOut, unlockText } from './UnlockPanel'
 
 const FREE_LIMIT = 3
 const FREE_KEY = 'docguard_free_uses'
@@ -20,8 +22,9 @@ function getFreeUses(): number {
   return parseInt(localStorage.getItem(FREE_KEY) ?? '0', 10)
 }
 
-function incrementFreeUses() {
-  localStorage.setItem(FREE_KEY, (getFreeUses() + 1).toString())
+// the server keeps the real count; this only mirrors it for the note under the upload buttons
+function setFreeUsesLeftStored(left: number) {
+  localStorage.setItem(FREE_KEY, String(Math.max(0, FREE_LIMIT - left)))
 }
 
 type Screen = 'home' | 'analyzing' | 'result'
@@ -31,6 +34,9 @@ interface Risk {
   level: 'red' | 'yellow'
   title: string
   description: string
+  quote?: string
+  negotiate?: string
+  locked?: boolean
 }
 
 interface Analysis {
@@ -41,6 +47,10 @@ interface Analysis {
   risks: Risk[]
   missing: string[]
   recommendation: string
+  id?: string | null
+  locked?: boolean
+  riskCount?: number
+  missingCount?: number
 }
 
 interface ChatMessage {
@@ -119,6 +129,7 @@ export default function DocGuard() {
   const router = useRouter()
   const { lang } = useLanguage()
   const dg = getDGT(lang)
+  const ut = unlockText(lang)
   const [showUserMenu, setShowUserMenu] = useState(false)
   const [screen, setScreen] = useState<Screen>('home')
   const [analysis, setAnalysis] = useState<Analysis | null>(null)
@@ -145,6 +156,55 @@ export default function DocGuard() {
   const [showHistory, setShowHistory] = useState(false)
   const [historySaved, setHistorySaved] = useState(false)
   const [shareUrl, setShareUrl] = useState<string | null>(null)
+  const [fixOut, setFixOut] = useState<FixOut | null>(null)
+  const [emailOut, setEmailOut] = useState<EmailOut | null>(null)
+  const [unlockBusy, setUnlockBusy] = useState<UnlockWhat | null>(null)
+  const [unlockError, setUnlockError] = useState('')
+  const [chatPack, setChatPack] = useState(false)
+  const isDemo = analysis?.id === 'demo'
+  const showSample = useCallback(() => {
+    const d = sampleResult(lang)
+    setAnalysis(d.analysis); setFixOut(d.fix); setEmailOut(d.email)
+    setChatMessages([]); setHistorySaved(true); setScreen('result')
+  }, [lang])
+
+  // an analysis link (?an=…) re-opens it: after signing in, after paying, from another device
+  const openAnalysis = useCallback(async (id: string) => {
+    try {
+      const res = await fetch(`/api/docguard/unlock?id=${encodeURIComponent(id)}`)
+      const d = await res.json()
+      if (!res.ok || !d.analysis) { setError(d.error ?? ''); return }
+      setAnalysis(d.analysis); setFixOut(d.fix ?? null); setEmailOut(d.email ?? null)
+      if (typeof d.credits === 'number') setCredits(d.credits)
+      setHistorySaved(true); setScreen('result')
+    } catch { /* stay on home */ }
+  }, [])
+
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('an')
+    if (id && /^[A-Za-z0-9_-]{16}$/.test(id)) openAnalysis(id)
+  // re-read once the sign-in state is known, so unlocked parts show up
+  }, [isSignedIn, openAnalysis])
+
+  const unlock = useCallback(async (what: UnlockWhat | 'chat') => {
+    const id = analysis?.id
+    if (!id || id === 'demo') return
+    const here = `${window.location.pathname}?an=${id}`
+    if (!isSignedIn) { router.push(`/sign-up?redirect_url=${encodeURIComponent(here)}`); return }
+    setUnlockError('')
+    if (what !== 'chat') setUnlockBusy(what)
+    try {
+      const res = await fetch('/api/docguard/unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, what }) })
+      const d = await res.json().catch(() => ({ error: 'Nepovedlo se to. Zkuste to znovu.' }))
+      if (typeof d.credits === 'number') setCredits(d.credits)
+      if (res.status === 402 && d.code === 'no_credits') { router.push(`/koupit?need=${d.need ?? 1}&back=${encodeURIComponent(here)}`); return }
+      if (!res.ok) { setUnlockError(d.error ?? 'Nepovedlo se to.'); return }
+      if (d.report) setAnalysis(d.report)
+      if (d.fix) setFixOut(d.fix)
+      if (d.email) setEmailOut(d.email)
+      if (d.chat) setChatPack(false)
+    } catch { setUnlockError('Chyba připojení.') } finally { setUnlockBusy(null) }
+  }, [analysis, isSignedIn, router])
 
   useEffect(() => {
     setFreeUsesLeft(Math.max(0, FREE_LIMIT - getFreeUses()))
@@ -220,16 +280,11 @@ export default function DocGuard() {
     signedIn?: boolean,
     multiPages?: { base64: string; type: string }[]
   ) => {
-    // Paywall check
-    if (!signedIn && getFreeUses() >= FREE_LIMIT) {
-      setShowPaywall(true)
-      return
-    }
-
     setScreen('analyzing')
     setAnalyzeStep(0)
     setError('')
     setChatMessages([])
+    setFixOut(null); setEmailOut(null); setUnlockError(''); setChatPack(false)
 
     try {
       const body: any = {}
@@ -250,21 +305,23 @@ export default function DocGuard() {
 
       if (!res.ok) {
         setScreen('home')
-        if (!signedIn) {
-          setShowPaywall(true)
+        if (data.code === 'anon_limit') {
+          setFreeUsesLeftStored(0); setFreeUsesLeft(0); setShowPaywall(true)
+        } else if (data.code === 'no_credits') {
+          router.push('/koupit?need=1')
         } else {
           setError(data.error ?? 'Analýza selhala. Zkuste znovu.')
         }
         return
       }
 
-      const { _credits, ...analysis } = data
+      const { _credits, _freeLeft, ...analysis } = data
       setAnalysis(analysis)
       setScreen('result')
       setHistorySaved(false)
-      if (!signedIn) {
-        incrementFreeUses()
-        setFreeUsesLeft(Math.max(0, FREE_LIMIT - getFreeUses()))
+      if (analysis.id) window.history.replaceState(null, '', `${window.location.pathname}?an=${analysis.id}`)
+      if (!signedIn && typeof _freeLeft === 'number') {
+        setFreeUsesLeftStored(_freeLeft); setFreeUsesLeft(_freeLeft)
       } else if (_credits !== null && _credits !== undefined) {
         setCredits(_credits)
       }
@@ -272,7 +329,7 @@ export default function DocGuard() {
       setError(err.message ?? 'Síťová chyba. Zkontrolujte připojení.')
       setScreen('home')
     }
-  }, [])
+  }, [router])
 
   const handleFile = useCallback(async (file: File) => {
     if (!file) return
@@ -339,11 +396,14 @@ export default function DocGuard() {
           pages: pages.length > 0 ? pages : undefined,
           chatHistory: history,
           userMessage: userMsg,
+          analysisId: analysis?.id ?? undefined,
         }),
       })
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({ error: 'Analýza se nepovedla. Zkuste to prosím znovu za chvíli.' }))
+        if (data.code === 'chat_pack') setChatPack(true)
+        if (res.status === 401) { router.push(`/sign-up?redirect_url=${encodeURIComponent(window.location.pathname + window.location.search)}`) }
         setChatMessages(prev => {
           const updated = [...prev]
           updated[updated.length - 1] = { role: 'assistant', content: data.error ?? 'Chyba odpovědi.' }
@@ -381,7 +441,7 @@ export default function DocGuard() {
     } finally {
       setChatLoading(false)
     }
-  }, [chatInput, chatLoading, chatMessages, docContent, docImageBase64, docImageType, pages])
+  }, [chatInput, chatLoading, chatMessages, docContent, docImageBase64, docImageType, pages, analysis, router])
 
   // Auto-save every completed analysis to IndexedDB history
   useEffect(() => {
@@ -427,6 +487,8 @@ export default function DocGuard() {
     setDocThumbnail('')
     setHistorySaved(false)
     setShareUrl(null)
+    setFixOut(null); setEmailOut(null); setUnlockError(''); setChatPack(false)
+    window.history.replaceState(null, '', window.location.pathname)
   }, [])
 
   const verdictColorClass = analysis ? {
@@ -643,6 +705,12 @@ export default function DocGuard() {
             </button>
           </div>
 
+          <div className={styles.offer}>
+            <p className={styles.offerLine}><b>{ut.offerFree}</b> {ut.offerFreeText}</p>
+            <p className={styles.offerLine}><b>{ut.offerPaid}</b> {ut.offerPaidText}</p>
+            <button className={styles.offerLink} onClick={showSample}>{ut.offerSample} →</button>
+          </div>
+
           {!isSignedIn && freeUsesLeft > 0 && (
             <p className={styles.freeUsesNote}>
               {freeUsesLeft === FREE_LIMIT ? dg.freeStart : dg.freeLeft(freeUsesLeft)}
@@ -700,6 +768,12 @@ export default function DocGuard() {
 
           {/* Scrollable body */}
           <div className={styles.resultBody}>
+            {isDemo && (
+              <div className={styles.demoBanner}>
+                <span>{ut.demoBanner}</span>
+                <button onClick={resetAll}>{ut.demoTry}</button>
+              </div>
+            )}
             {/* Verdict */}
             <div className={styles.verdictSection}>
               <div className={`${styles.verdictCircle} ${verdictColorClass}`}>
@@ -731,8 +805,14 @@ export default function DocGuard() {
                   >
                     <div className={`${styles.riskDot} ${risk.level === 'red' ? styles.riskDotRed : styles.riskDotYellow}`} />
                     <div className={styles.riskContent}>
-                      <p className={styles.riskTitle}>{risk.title}</p>
-                      <p className={styles.riskDesc}>{risk.description}</p>
+                      <p className={styles.riskTitle}>{risk.locked ? '🔒 ' : ''}{risk.title}</p>
+                      {risk.locked
+                        ? <p className={`${styles.riskDesc} ${styles.riskLocked}`}>{ut.lockedRisk}</p>
+                        : <>
+                            {risk.quote && <p className={styles.riskQuote}>„{risk.quote}“</p>}
+                            <p className={styles.riskDesc}>{risk.description}</p>
+                            {risk.negotiate && <p className={styles.riskAsk}><strong>{ut.ask}:</strong> {risk.negotiate}</p>}
+                          </>}
                     </div>
                   </div>
                 ))}
@@ -756,18 +836,36 @@ export default function DocGuard() {
               </div>
             )}
 
+            {analysis.id && (
+              <UnlockPanel
+                lang={lang}
+                demo={isDemo}
+                locked={!!analysis.locked}
+                lockedRisks={Math.max(0, (analysis.riskCount ?? analysis.risks.length) - 1)}
+                missingCount={analysis.missingCount ?? analysis.missing.length}
+                signedIn={!!isSignedIn}
+                credits={credits}
+                fix={fixOut}
+                email={emailOut}
+                busy={unlockBusy}
+                error={unlockError}
+                onUnlock={unlock}
+              />
+            )}
+
+            <p className={styles.legalNote}>{ut.legal}</p>
             <div style={{ height: 8 }} />
           </div>
 
           {/* Share row */}
-          <ShareButtons
+          {!isDemo && <ShareButtons
             analysis={analysis}
             docName={docName || stagedFiles[0] || undefined}
             onShareLink={handleShareLink}
-          />
+          />}
 
           {/* Chat section */}
-          <div className={styles.chatSection}>
+          {!isDemo && <div className={styles.chatSection}>
             {chatMessages.length > 0 && (
               <div className={styles.chatMessages}>
                 {chatMessages.map((msg, i) => (
@@ -781,6 +879,14 @@ export default function DocGuard() {
                 ))}
                 <div ref={chatEndRef} />
               </div>
+            )}
+            {chatPack && (
+              <button className={styles.chatPackBtn} onClick={() => unlock('chat')}>
+                {ut.chatPack}
+              </button>
+            )}
+            {chatMessages.length === 0 && analysis.id && (
+              <p className={styles.chatHint}>{ut.chatHint}</p>
             )}
             <div className={styles.chatInputRow}>
               <input
@@ -800,7 +906,7 @@ export default function DocGuard() {
                 {chatLoading ? '⏳' : '↑'}
               </button>
             </div>
-          </div>
+          </div>}
         </div>
       )}
 

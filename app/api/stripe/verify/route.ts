@@ -1,14 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import Stripe from 'stripe'
-import { addCredits } from '@/lib/credits'
-import { Redis } from '@upstash/redis'
+import { addCredits, claimSession, getCredits } from '@/lib/credits'
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
-const REST_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL
-const REST_TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN
-const redis = REST_URL && REST_TOKEN ? new Redis({ url: REST_URL, token: REST_TOKEN }) : null
 
 export async function POST(req: NextRequest) {
   const { userId } = await auth()
@@ -40,16 +36,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'No credits in session metadata' }, { status: 400 })
   }
 
-  // Idempotency: skip if this session was already processed by the webhook
-  const idempotencyKey = `processed:${sessionId}`
-  if (redis) {
-    const alreadyDone = await redis.get(idempotencyKey)
-    if (alreadyDone) {
-      const current = await redis.get<number>(`credits:${userId}`) ?? 0
-      return NextResponse.json({ credits: current, alreadyProcessed: true })
-    }
-    // Mark as processed before adding credits (prevents race with webhook)
-    await redis.set(idempotencyKey, '1', { ex: 60 * 60 * 24 * 30 }) // 30 days TTL
+  // Idempotency: the webhook and /verify both credit a session; only the first one counts
+  if (!(await claimSession(sessionId))) {
+    return NextResponse.json({ credits: await getCredits(userId), alreadyProcessed: true })
   }
 
   const newTotal = await addCredits(userId, credits)
