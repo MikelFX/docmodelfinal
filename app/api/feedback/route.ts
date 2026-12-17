@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
   try {
     await resend.emails.send({
       from: 'DocThink Feedback <feedback@docthink.app>',
-      to: 'docthink@alegant.eu',
+      to: 'info@assetradigital.agency',
       replyTo: email,
       subject: `Feedback od ${name}`,
       text: `Od: ${name} <${email}>\n\n${message}`,

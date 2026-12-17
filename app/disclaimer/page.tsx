@@ -63,8 +63,8 @@ export default function DisclaimerPage() {
       <section>
         <h2 style={H2}>{l.contact.h}</h2>
         <p>
-          {l.contact.p.split('docthink@alegant.eu')[0]}
-          <a href="mailto:docthink@alegant.eu" style={LINK}>docthink@alegant.eu</a>
+          {l.contact.p.split('info@assetradigital.agency')[0]}
+          <a href="mailto:info@assetradigital.agency" style={LINK}>info@assetradigital.agency</a>
         </p>
       </section>
 

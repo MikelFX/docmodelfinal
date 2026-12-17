@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
       const resend = new Resend(process.env.RESEND_API_KEY)
       resend.emails.send({
         from: 'DocThink <noreply@docthink.app>',
-        to: 'docthink@alegant.eu',
+        to: 'info@assetradigital.agency',
         subject: `Early Access: ${email}${added === 0 ? ' (duplicate)' : ''}`,
         text: `Nový zájem o early access:\n\nEmail: ${email}\n\nDuplicate: ${added === 0}`,
       }).catch(() => {})

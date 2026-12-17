@@ -24,9 +24,9 @@ export default function TermsPage() {
       <section style={SEC}>
         <h2 style={H2}>{l.op.h}</h2>
         <p>
-          {l.op.p.split('docthink@alegant.eu')[0]}
-          <a href="mailto:docthink@alegant.eu" style={LINK}>docthink@alegant.eu</a>
-          {l.op.p.split('docthink@alegant.eu')[1]}
+          {l.op.p.split('info@assetradigital.agency')[0]}
+          <a href="mailto:info@assetradigital.agency" style={LINK}>info@assetradigital.agency</a>
+          {l.op.p.split('info@assetradigital.agency')[1]}
         </p>
       </section>
 
@@ -69,8 +69,8 @@ export default function TermsPage() {
       <section>
         <h2 style={H2}>{l.contact.h}</h2>
         <p>
-          {l.contact.p.split('docthink@alegant.eu')[0]}
-          <a href="mailto:docthink@alegant.eu" style={LINK}>docthink@alegant.eu</a>
+          {l.contact.p.split('info@assetradigital.agency')[0]}
+          <a href="mailto:info@assetradigital.agency" style={LINK}>info@assetradigital.agency</a>
         </p>
       </section>
 
