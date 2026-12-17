@@ -1,0 +1,17 @@
+.wrap { margin: 4px 16px 16px; padding: 14px 16px; border-radius: 16px; background: var(--dt-s1); border: 0.5px solid var(--dt-line); }
+.head { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dt-fg3); }
+.rows { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 13px; line-height: 1.45; }
+.row dt { color: var(--dt-fg2); font-weight: 600; }
+.row dd { margin: 0; color: var(--dt-fg3); }
+.actions { margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--dt-line); }
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.btn, .danger { min-height: 44px; padding: 10px 14px; border-radius: 12px; font: 500 14px/1.2 inherit; font-family: inherit; cursor: pointer; }
+.btn { background: transparent; color: var(--dt-fg2); border: 0.5px solid var(--dt-line2); }
+.danger { background: rgb(var(--dt-danger-rgb) / 0.12); color: var(--dt-danger-text); border: 0.5px solid rgb(var(--dt-danger-rgb) / 0.4); font-weight: 600; }
+.btn:disabled, .danger:disabled { opacity: .6; cursor: default; }
+.link { font-size: 13px; color: var(--dt-fg3); text-decoration: underline; text-underline-offset: 3px; }
+.confirm { margin: 0 0 10px; font-size: 13px; color: var(--dt-fg2); line-height: 1.45; }
+.done { margin: 12px 0 0; padding-top: 12px; border-top: 0.5px solid var(--dt-line); font-size: 13px; color: var(--dt-ok-text); }
+.fail { margin: 8px 0 0; font-size: 13px; color: var(--dt-danger-text); }
+@media (max-width: 380px) { .row { grid-template-columns: 1fr; gap: 2px; } }

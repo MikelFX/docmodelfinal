@@ -125,3 +125,24 @@ export async function GET(req: NextRequest) {
   if (userId) out.credits = await getCredits(userId)
   return NextResponse.json(out)
 }
+
+/** Deletes an analysis from the server at once (owner 2026-12-17: „Smazat ze serveru“), instead of
+ *  waiting for the 30-day expiry: the analysis, what this user unlocked of it, its chat counters and,
+ *  when given, the share link made from it. An analysis made with an account can be deleted only by
+ *  that account; one made without an account by whoever holds its link (the same people who can open it).
+ *  The history in the browser is separate and stays. */
+export async function DELETE(req: NextRequest) {
+  const id = req.nextUrl.searchParams.get('id')
+  if (!validId(id)) return NextResponse.json({ error: 'Invalid id' }, { status: 400 })
+  if (!redis) return NextResponse.json({ error: 'Služba je dočasně nedostupná.' }, { status: 503 })
+  const share = req.nextUrl.searchParams.get('share')
+  const shareKey = share && /^[a-f0-9]{12}$/.test(share) ? `share:${share}` : null
+  const { userId } = await auth()
+  const rec = await loadAnalysis(id)
+  if (rec?.owner && rec.owner !== userId) return NextResponse.json({ error: 'Tento rozbor patří jinému účtu.' }, { status: 403 })
+  const keys = [`an:${id}`]
+  if (userId) keys.push(unKey(id, userId), `chat:${id}:${userId}`, `chatq:${id}:${userId}`)
+  if (shareKey) keys.push(shareKey)
+  await redis.del(...keys)
+  return NextResponse.json({ deleted: true })
+}

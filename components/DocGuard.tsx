@@ -12,6 +12,7 @@ import { saveToHistory } from '@/lib/analysisHistory'
 import DTLogo from './DTLogo'
 import AnalysisLoader from './AnalysisLoader'
 import { sampleResult } from '@/lib/sample'
+import DataNote from './DataNote'
 import UnlockPanel, { UnlockWhat, FixOut, EmailOut, unlockText } from './UnlockPanel'
 
 const FREE_LIMIT = 3
@@ -850,6 +851,18 @@ export default function DocGuard() {
                 busy={unlockBusy}
                 error={unlockError}
                 onUnlock={unlock}
+              />
+            )}
+
+            {!isDemo && (
+              <DataNote
+                lang={lang}
+                id={analysis.id ?? null}
+                shareId={shareUrl ? shareUrl.split('/share/')[1] ?? null : null}
+                onDeleted={() => {
+                  setAnalysis({ ...analysis, id: null }); setShareUrl(null); setChatMessages([])
+                  window.history.replaceState(null, '', window.location.pathname)
+                }}
               />
             )}
 
